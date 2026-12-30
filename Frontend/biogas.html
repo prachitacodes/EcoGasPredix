@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biogas Prediction | EcoGasPredix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>🌱 EcoGasPredix</h2>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="waste.html">Waste Input</a>
+                <a href="food-prediction.html">Food Waste Prediction</a>
+                <a href="forecast.html">Forecast</a>
+                <a href="history.html">Historical Data</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+                <a href="plants.html">Plant Management</a>
+                <a href="biogas.html" class="active">Biogas Prediction</a>
+                <a href="optimization.html">Feed Optimization</a>
+                <a href="plans.html">Subscription Plans</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <h1>Biogas Production Prediction</h1>
+                <p>Estimate potential biogas production using feedstock and digester conditions.</p>
+            </header>
+
+            <section class="forecast">
+
+                <h2>Feedstock & Digester Details</h2>
+
+                <form id="biogasForm">
+
+                    <label for="feedType">Feedstock Type</label>
+                    <select id="feedType" required>
+                        <option value="0.1">Mixed Food Waste</option>
+                        <option value="0.12">Vegetable Waste</option>
+                        <option value="0.09">Fruit Waste</option>
+                        <option value="0.08">Cooked Food Waste</option>
+                    </select>
+
+                    <label for="feedAmount">Available Feedstock (kg)</label>
+                    <input type="number" id="feedAmount" min="0.01"
+                        step="0.01" placeholder="Enter quantity in kg" required>
+
+                    <label for="temperature">Digester Temperature (°C)</label>
+                    <input type="number" id="temperature" min="0" max="100"
+                        step="0.1" placeholder="Enter temperature" required>
+
+                    <label for="ph">Digester pH</label>
+                    <input type="number" id="ph" min="0" max="14"
+                        step="0.1" placeholder="e.g. 7.0" required>
+
+                    <button type="submit">Estimate Biogas</button>
+
+                </form>
+
+            </section>
+
+            <section class="overview">
+
+                <div class="card">
+                    <h3>Estimated Biogas Production</h3>
+                    <h2 id="gasResult">-- m³</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Feedstock Quantity</h3>
+                    <h2 id="feedResult">-- kg</h2>
+                </div>
+
+            </section>
+
+            <section class="forecast">
+                <h2>Prediction Insights</h2>
+                <p id="gasMessage">
+                    Enter feedstock and digester details to estimate biogas production.
+                </p>
+            </section>
+
+            <p>
+                Note: This is an illustrative estimate. Actual biogas production
+                depends on feedstock composition, organic loading, retention time,
+                temperature, pH and other digester conditions.
+            </p>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        document.getElementById("biogasForm").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const amount = Number(document.getElementById("feedAmount").value);
+            const rate = Number(document.getElementById("feedType").value);
+            const temperature = Number(document.getElementById("temperature").value);
+            const ph = Number(document.getElementById("ph").value);
+
+            const gasResult = document.getElementById("gasResult");
+            const feedResult = document.getElementById("feedResult");
+            const message = document.getElementById("gasMessage");
+
+            if (amount <= 0 || temperature < 0 || temperature > 100 || ph < 0 || ph > 14) {
+
+                message.textContent = "Please enter valid feedstock, temperature and pH values.";
+                return;
+
+            }
+
+            // Illustrative temperature adjustment
+            let temperatureFactor = (temperature >= 30 && temperature <= 40) ? 1 : 0.8;
+
+            // Illustrative pH adjustment
+            let phFactor = (ph >= 6.8 && ph <= 7.5) ? 1 : 0.7;
+
+            // Estimated biogas production
+            const estimatedGas = amount * rate * temperatureFactor * phFactor;
+
+            gasResult.textContent = estimatedGas.toFixed(2) + " m³";
+            feedResult.textContent = amount.toFixed(2) + " kg";
+
+            if (ph >= 6.8 && ph <= 7.5 && temperature >= 30 && temperature <= 40) {
+
+                message.textContent =
+                    "Temperature and pH are within the selected preferred ranges. Conditions appear suitable for this illustrative estimate.";
+
+            } else {
+
+                message.textContent =
+                    "One or more operating conditions are outside the selected preferred ranges. Actual biogas production may be affected.";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

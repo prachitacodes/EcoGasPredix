@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | EcoGasPredix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="main-content">
+<section class="forecast" style="max-width:450px;margin:60px auto;">
+<h1>🌱 EcoGasPredix</h1>
+<h2>Create Account</h2>
+<form id="registerForm">
+<label>Full Name</label>
+<input type="text" id="name" required>
+<label>Email</label>
+<input type="email" id="regEmail" required>
+<label>Password</label>
+<input type="password" id="regPassword" minlength="6" required>
+<label>Organization</label>
+<input type="text" id="org" required>
+<button type="submit">Register</button>
+</form>
+<p><a href="login.html">Already registered? Login</a></p>
+</section>
+</main>
+<script>
+document.getElementById('registerForm').addEventListener('submit',e=>{
+e.preventDefault();
+localStorage.setItem('profileName',document.getElementById('name').value);
+localStorage.setItem('profileEmail',document.getElementById('regEmail').value);
+localStorage.setItem('organization',document.getElementById('org').value);
+alert('Demo registration successful! Please login.');
+location.href='login.html';
+});
+</script>
+</body>
+</html>

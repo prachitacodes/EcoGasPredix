@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | EcoGasPredix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>🌱 EcoGasPredix</h2>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="waste.html">Waste Input</a>
+                <a href="food-prediction.html">Food Waste Prediction</a>
+                <a href="forecast.html">Forecast</a>
+                <a href="history.html">Historical Data</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html" class="active">Settings</a>
+                <a href="plants.html">Plant Management</a>
+                <a href="biogas.html">Biogas Prediction</a>
+                <a href="optimization.html">Feed Optimization</a>
+                <a href="plans.html">Subscription Plans</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Settings</h1>
+                <p>Manage your EcoGasPredix dashboard preferences.</p>
+            </header>
+
+            <section class="forecast">
+                <h2>General Preferences</h2>
+
+                <form id="settingsForm">
+                    <label for="plantName">Plant / Organization Name</label>
+                    <input type="text" id="plantName" placeholder="Enter plant name">
+
+                    <label for="unit">Waste Measurement Unit</label>
+                    <select id="unit">
+                        <option value="kg">Kilograms (kg)</option>
+                        <option value="tonnes">Tonnes</option>
+                    </select>
+
+                    <label for="notifications">Notifications</label>
+                    <select id="notifications">
+                        <option value="enabled">Enabled</option>
+                        <option value="disabled">Disabled</option>
+                    </select>
+
+                    <button type="submit">Save Settings</button>
+                </form>
+
+                <p id="settingsMessage" style="margin-top:15px;"></p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const settingsForm = document.getElementById("settingsForm");
+
+        const savedSettings = JSON.parse(
+            localStorage.getItem("ecoSettings") || "{}"
+        );
+
+        document.getElementById("plantName").value = savedSettings.plantName || "";
+        document.getElementById("unit").value = savedSettings.unit || "kg";
+        document.getElementById("notifications").value =
+            savedSettings.notifications || "enabled";
+
+        settingsForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const settings = {
+                plantName: document.getElementById("plantName").value,
+                unit: document.getElementById("unit").value,
+                notifications: document.getElementById("notifications").value
+            };
+
+            localStorage.setItem("ecoSettings", JSON.stringify(settings));
+
+            document.getElementById("settingsMessage").textContent =
+                "Settings saved successfully!";
+        });
+    </script>
+
+</body>
+
+</html>

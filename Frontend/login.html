@@ -1,0 +1,43 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | EcoGasPredix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="main-content">
+        <section class="forecast" style="max-width:450px;margin:70px auto;">
+            <h1>🌱 EcoGasPredix</h1>
+            <h2>Welcome Back</h2>
+            <p>Login to your account</p>
+            <form id="loginForm">
+                <label>Email Address</label>
+                <input type="email" id="email" required placeholder="Enter email">
+                <label>Password</label>
+                <input type="password" id="password" required placeholder="Enter password">
+                <label>Login As</label>
+                <select id="role">
+                    <option value="operator">Plant Operator</option>
+                    <option value="admin">Platform Admin</option>
+                </select>
+                <button type="submit">Login</button>
+            </form>
+            <p><a href="register.html">Create an account</a></p>
+        </section>
+    </main>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const role = document.getElementById('role').value;
+            alert('Demo login successful!');
+            location.href = role === 'admin' ? 'admin.html' : 'index.html';
+        });
+    </script>
+</body>
+
+</html>

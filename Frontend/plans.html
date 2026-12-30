@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Plans | EcoGasPredix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>🌱 EcoGasPredix</h2>
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="waste.html">Waste Input</a>
+                <a href="food-prediction.html">Food Waste Prediction</a>
+                <a href="forecast.html">Forecast</a>
+                <a href="history.html">Historical Data</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+                <a href="plants.html">Plant Management</a>
+                <a href="biogas.html">Biogas Prediction</a>
+                <a href="optimization.html">Feed Optimization</a>
+                <a href="plans.html" class="active">Subscription Plans</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Choose Your Subscription</h1>
+                <p>Flexible plans for biogas plant operators.</p>
+            </header>
+
+            <section class="overview">
+
+                <div class="card">
+                    <h2>Basic</h2>
+                    <h1>₹299<small>/month</small></h1>
+                    <p>1 Plant</p>
+                    <p>Historical waste records</p>
+                    <p>Food waste forecasting</p>
+                    <button onclick="choosePlan('Basic',299)">Choose Basic</button>
+                </div>
+
+                <div class="card">
+                    <h2>Standard</h2>
+                    <h1>₹699<small>/month</small></h1>
+                    <p>2 Plants</p>
+                    <p>All Basic features</p>
+                    <p>Biogas production prediction</p>
+                    <p>Feedstock optimization</p>
+                    <button onclick="choosePlan('Standard',699)">Choose Standard</button>
+                </div>
+
+                <div class="card">
+                    <h2>Premium</h2>
+                    <h1>₹1,499<small>/month</small></h1>
+                    <p>3 Plants</p>
+                    <p>All Standard features</p>
+                    <p>Multi-plant management</p>
+                    <button onclick="choosePlan('Premium',1499)">Choose Premium</button>
+                </div>
+
+                <div class="card">
+                    <h2>Platinum</h2>
+                    <h1>₹2,999<small>/month</small></h1>
+                    <p>4–6 Plants</p>
+                    <p>All Standard features</p>
+                    <p>Advanced multi-plant management</p>
+                    <button onclick="choosePlan('Platinum',2999)">Choose Platinum</button>
+                </div>
+
+            </section>
+
+            <section class="forecast">
+                <h2>Your Selected Plan</h2>
+                <h3 id="selectedPlan">No plan selected</h3>
+                <p id="planPrice"></p>
+                <p>Subscription selection is a frontend demonstration. Online payment and activation require backend
+                    integration.</p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function choosePlan(name, price) {
+            localStorage.setItem('ecoSelectedPlan', name);
+            document.getElementById('selectedPlan').textContent = name;
+            document.getElementById('planPrice').textContent = '₹' + price + ' / month';
+            alert(name + ' plan selected successfully!');
+        }
+
+        const savedPlan = localStorage.getItem('ecoSelectedPlan');
+
+        if (savedPlan) {
+            document.getElementById('selectedPlan').textContent = savedPlan;
+            const prices = { Basic: 299, Standard: 699, Premium: 1499, Platinum: 2999 };
+            document.getElementById('planPrice').textContent = '₹' + prices[savedPlan] + ' / month';
+        }
+    </script>
+</body>
+
+</html>

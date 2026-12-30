@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historical Data | EcoGasPredix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>🌱 EcoGasPredix</h2>
+
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="waste.html">Waste Input</a>
+                <a href="food-prediction.html">Food Waste Prediction</a>
+                <a href="forecast.html">Forecast</a>
+                <a href="history.html" class="active">Historical Data</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+                <a href="plants.html">Plant Management</a>
+                <a href="biogas.html">Biogas Prediction</a>
+                <a href="optimization.html">Feed Optimization</a>
+                <a href="plans.html">Subscription Plans</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <h1>Historical Data</h1>
+                <div class="overview">
+
+                    <div class="card">
+                        <h3>Total Entries</h3>
+                        <h2 id="historyCount">0</h2>
+                    </div>
+
+                    <div class="card">
+                        <h3>Total Waste Collected</h3>
+                        <h2 id="historyTotal">0 kg</h2>
+                    </div>
+
+                    <div class="card">
+                        <h3>Average Daily Waste</h3>
+                        <h2 id="historyAverage">0 kg</h2>
+                    </div>
+
+                </div>
+                <p>View previously collected food waste records.</p>
+            </header>
+
+            <section class="forecast">
+
+                <h2>Waste Collection Records</h2>
+
+                <div class="table-container">
+                    <button id="resetData">Reset All Data</button>
+                    <input type="text" id="historySearch" placeholder="Search by date or waste category...">
+                    <button id="clearSearch">Clear Search</button>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Waste (kg)</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTable">
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="noRecords">
+                    No waste records available yet.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

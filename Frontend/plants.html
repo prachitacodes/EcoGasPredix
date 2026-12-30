@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Management | EcoGasPredix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard">
+<aside class="sidebar">
+<h2>🌱 EcoGasPredix</h2>
+
+<nav>
+    <a href="index.html">Dashboard</a>
+    <a href="waste.html">Waste Input</a>
+    <a href="food-prediction.html">Food Waste Prediction</a>
+    <a href="forecast.html">Forecast</a>
+    <a href="history.html">Historical Data</a>
+    <a href="reports.html">Reports</a>
+    <a href="settings.html">Settings</a>
+    <a href="plants.html" class="active">Plant Management</a>
+    <a href="biogas.html">Biogas Prediction</a>
+    <a href="optimization.html">Feed Optimization</a>
+    <a href="plans.html">Subscription Plans</a>
+    <a href="profile.html">Profile</a>
+</nav>
+
+</aside>
+
+<main class="main-content">
+<header>
+<h1>Plant Management</h1>
+<p>Manage and monitor your registered biogas plants.</p>
+</header>
+
+<section class="overview">
+<div class="card"><h3>Total Plants</h3><h2 id="plantCount">2</h2></div>
+<div class="card"><h3>Active Plants</h3><h2>2</h2></div>
+<div class="card"><h3>Current Plan</h3><h2>Standard</h2></div>
+</section>
+
+<section class="forecast">
+<h2>Registered Plants</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Plant ID</th><th>Plant Name</th><th>Location</th><th>Status</th></tr></thead>
+<tbody id="plantTable">
+<tr><td>PL001</td><td>Main Biogas Plant</td><td>Campus Unit</td><td>Active</td></tr>
+<tr><td>PL002</td><td>Secondary Plant</td><td>Processing Unit</td><td>Active</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="forecast">
+<h2>Add New Plant</h2>
+<form id="plantForm">
+<label>Plant Name</label>
+<input type="text" id="plantName" placeholder="Enter plant name" required>
+<label>Plant Location</label>
+<input type="text" id="plantLocation" placeholder="Enter location" required>
+<button type="submit">Add Plant</button>
+</form>
+<p id="plantMessage"></p>
+</section>
+</main>
+</div>
+
+<script>
+const plantForm = document.getElementById('plantForm');
+let plants = JSON.parse(localStorage.getItem('ecoPlants')) || [
+{id:'PL001',name:'Main Biogas Plant',location:'Campus Unit'},
+{id:'PL002',name:'Secondary Plant',location:'Processing Unit'}
+];
+
+function renderPlants(){
+const table=document.getElementById('plantTable');
+table.innerHTML='';
+plants.forEach(p=>{
+table.innerHTML+=`<tr><td>${p.id}</td><td>${p.name}</td><td>${p.location}</td><td>Active</td></tr>`;
+});
+document.getElementById('plantCount').textContent=plants.length;
+}
+
+renderPlants();
+
+plantForm.addEventListener('submit',e=>{
+e.preventDefault();
+plants.push({
+id:'PL'+String(Date.now()).slice(-6),
+name:document.getElementById('plantName').value,
+location:document.getElementById('plantLocation').value
+});
+localStorage.setItem('ecoPlants',JSON.stringify(plants));
+renderPlants();
+plantForm.reset();
+document.getElementById('plantMessage').textContent='Plant added successfully!';
+});
+</script>
+</body>
+</html>

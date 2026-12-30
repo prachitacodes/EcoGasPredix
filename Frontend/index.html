@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoGasPredix | Operator Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>🌱 EcoGasPredix</h2>
+
+            <nav>
+                <a href="index.html" class="active">Dashboard</a>
+                <a href="waste.html">Waste Input</a>
+                <a href="food-prediction.html">Food Waste Prediction</a>
+                <a href="forecast.html">Forecast</a>
+                <a href="history.html">Historical Data</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+                <a href="plants.html">Plant Management</a>
+                <a href="biogas.html">Biogas Prediction</a>
+                <a href="optimization.html">Feed Optimization</a>
+                <a href="plans.html">Subscription Plans</a>
+                <a href="profile.html">Profile</a>
+              
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <h1>Operator Dashboard</h1>
+                <p>Welcome to EcoGasPredix – Smart Biogas Management</p>
+            </header>
+
+            <section class="overview">
+
+                <div class="card">
+                    <h3>Today's Food Waste</h3>
+                    <h2 id="todayWaste">-- kg</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Estimated Biogas</h3>
+                    <h2 id="predictedBiogas">-- m³</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Waste Records</h3>
+                    <h2 id="totalRecords">--</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Subscription Plan</h3>
+                    <h2>Basic</h2>
+                    <p>₹299 / month</p>
+                </div>
+
+            </section>
+
+            <section class="forecast">
+                <h2>Biogas Generation Forecast</h2>
+                <p>Estimated waste trends for the next 7 days</p>
+                <div class="chart-container">
+                    <canvas id="forecastChart"></canvas>
+                </div>
+            </section>
+
+            <section class="overview">
+
+                <div class="card">
+                    <h3>Waste-to-Production Insights</h3>
+                    <p>Monitor food preparation, waste generation and feedstock supplied to your plant.</p>
+                    <a href="waste.html">Enter Daily Data →</a>
+                </div>
+
+                <div class="card">
+                    <h3>Plant Management</h3>
+                    <p>Manage your registered biogas plants and monitor operations.</p>
+                    <a href="plants.html">Manage Plants →</a>
+                </div>
+
+                <div class="card">
+                    <h3>Feed Optimization</h3>
+                    <p>Explore recommended feedstock combinations to improve biogas production.</p>
+                    <a href="optimization.html">View Optimization →</a>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

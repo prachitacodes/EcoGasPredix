@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoGasPredix | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>🌱 EcoGasPredix</h2>
+            <nav>
+                <a href="admin.html" class="active">Admin Dashboard</a>
+                <a href="index.html">Operator Dashboard</a>
+                <a href="plants.html">Plant Management</a>
+                <a href="plans.html">Subscription Plans</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <h1>Admin Dashboard</h1>
+                <p>EcoGasPredix Platform Management</p>
+            </header>
+
+            <section class="overview">
+                <div class="card">
+                    <h3>Total Registered Plants</h3>
+                    <h2 id="adminPlants">24</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Operators</h3>
+                    <h2 id="adminOperators">18</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Active Subscriptions</h3>
+                    <h2 id="adminSubscriptions">16</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Monthly Revenue</h3>
+                    <h2 id="adminRevenue">₹18,500</h2>
+                </div>
+            </section>
+
+            <section class="forecast" id="plants">
+                <h2>Registered Biogas Plants</h2>
+
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Plant ID</th>
+                                <th>Plant Name</th>
+                                <th>Operator</th>
+                                <th>Plan</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>EGP001</td>
+                                <td>Green Energy Plant</td>
+                                <td>Operator A</td>
+                                <td>Premium</td>
+                                <td>Active</td>
+                            </tr>
+                            <tr>
+                                <td>EGP002</td>
+                                <td>Campus Biogas Unit</td>
+                                <td>Operator B</td>
+                                <td>Standard</td>
+                                <td>Active</td>
+                            </tr>
+                            <tr>
+                                <td>EGP003</td>
+                                <td>Organic Waste Plant</td>
+                                <td>Operator C</td>
+                                <td>Basic</td>
+                                <td>Active</td>
+                            </tr>
+                            <tr>
+                                <td>EGP004</td>
+                                <td>Eco Power Unit</td>
+                                <td>Operator D</td>
+                                <td>Platinum</td>
+                                <td>Expired</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="forecast" id="operators">
+                <h2>Operator Management</h2>
+
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operator ID</th>
+                                <th>Operator Name</th>
+                                <th>Registered Plants</th>
+                                <th>Subscription</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>OP001</td>
+                                <td>Operator A</td>
+                                <td>1</td>
+                                <td>Premium</td>
+                            </tr>
+                            <tr>
+                                <td>OP002</td>
+                                <td>Operator B</td>
+                                <td>2</td>
+                                <td>Standard</td>
+                            </tr>
+                            <tr>
+                                <td>OP003</td>
+                                <td>Operator C</td>
+                                <td>1</td>
+                                <td>Basic</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="forecast" id="subscriptions">
+                <h2>Subscription Management</h2>
+
+                <div class="overview">
+                    <div class="card">
+                        <h3>Basic</h3>
+                        <h2>₹299</h2>
+                        <p>1 Plant</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Standard</h3>
+                        <h2>₹699</h2>
+                        <p>2 Plants</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Premium</h3>
+                        <h2>₹1,499</h2>
+                        <p>3 Plants</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Platinum</h3>
+                        <h2>₹2,999</h2>
+                        <p>4–6 Plants</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast" id="revenue">
+                <h2>Revenue Overview</h2>
+                <p>Illustrative monthly subscription revenue.</p>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </section>
+
+            <footer>
+                <p>© 2026 EcoGasPredix | Admin Panel</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const revenueCanvas = document.getElementById('revenueChart');
+
+        if (revenueCanvas) {
+            new Chart(revenueCanvas, {
+                type: 'bar',
+                data: {
+                    labels: ['Basic', 'Standard', 'Premium', 'Platinum'],
+                    datasets: [{
+                        label: 'Illustrative Revenue (₹)',
+                        data: [2990, 4893, 5996, 5998],
+                        backgroundColor: ['#74a982', '#4b9567', '#327b50', '#1f603d']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>

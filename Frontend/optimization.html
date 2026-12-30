@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed Optimization | EcoGasPredix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>🌱 EcoGasPredix</h2>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="waste.html">Waste Input</a>
+                <a href="food-prediction.html">Food Waste Prediction</a>
+                <a href="forecast.html">Forecast</a>
+                <a href="history.html">Historical Data</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+                <a href="plants.html">Plant Management</a>
+                <a href="biogas.html">Biogas Prediction</a>
+                <a href="optimization.html" class="active">Feed Optimization</a>
+                <a href="plans.html">Subscription Plans</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <h1>Feedstock Optimization</h1>
+                <p>Explore feedstock combinations and digester operating conditions.</p>
+            </header>
+
+            <section class="forecast">
+
+                <h2>Available Feedstock</h2>
+
+                <form id="optimizationForm">
+
+                    <label for="vegetableWaste">Vegetable Waste (kg)</label>
+                    <input type="number" id="vegetableWaste" min="0"
+                        step="0.1" value="0" required>
+
+                    <label for="fruitWaste">Fruit Waste (kg)</label>
+                    <input type="number" id="fruitWaste" min="0"
+                        step="0.1" value="0" required>
+
+                    <label for="cookedWaste">Cooked Food Waste (kg)</label>
+                    <input type="number" id="cookedWaste" min="0"
+                        step="0.1" value="0" required>
+
+                    <label for="temperature">Digester Temperature (°C)</label>
+                    <input type="number" id="temperature" min="0" max="100"
+                        step="0.1" placeholder="e.g. 35" required>
+
+                    <label for="ph">Digester pH</label>
+                    <input type="number" id="ph" min="0" max="14"
+                        step="0.1" placeholder="e.g. 7.0" required>
+
+                    <button type="submit">Optimize Feedstock</button>
+
+                </form>
+
+            </section>
+
+            <section class="overview">
+
+                <div class="card">
+                    <h3>Total Available Feedstock</h3>
+                    <h2 id="totalFeed">-- kg</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Estimated Biogas Output</h3>
+                    <h2 id="optimizedGas">-- m³</h2>
+                </div>
+
+            </section>
+
+            <section class="forecast">
+
+                <h2>Optimization Recommendation</h2>
+
+                <p id="recommendation">
+                    Enter feedstock quantities and operating conditions to receive a recommendation.
+                </p>
+
+                <p id="conditionMessage"></p>
+
+            </section>
+
+            <p>
+                Note: These are illustrative calculations, not validated optimization
+                recommendations. Actual performance depends on feedstock composition,
+                organic loading, retention time, temperature, pH and digester conditions.
+            </p>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        document.getElementById("optimizationForm").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const vegetable = Number(document.getElementById("vegetableWaste").value);
+            const fruit = Number(document.getElementById("fruitWaste").value);
+            const cooked = Number(document.getElementById("cookedWaste").value);
+
+            const temperature = Number(document.getElementById("temperature").value);
+            const ph = Number(document.getElementById("ph").value);
+
+            const total = vegetable + fruit + cooked;
+
+            const totalFeed = document.getElementById("totalFeed");
+            const optimizedGas = document.getElementById("optimizedGas");
+            const recommendation = document.getElementById("recommendation");
+            const conditionMessage = document.getElementById("conditionMessage");
+
+            if (
+                vegetable < 0 || fruit < 0 || cooked < 0 ||
+                total <= 0 || temperature < 0 || temperature > 100 ||
+                ph < 0 || ph > 14
+            ) {
+
+                conditionMessage.textContent =
+                    "Please enter valid quantities, temperature and pH values.";
+
+                return;
+
+            }
+
+            // Illustrative feedstock conversion rates
+            const vegetableGas = vegetable * 0.12;
+            const fruitGas = fruit * 0.09;
+            const cookedGas = cooked * 0.08;
+
+            let gas = vegetableGas + fruitGas + cookedGas;
+
+            // Illustrative operating-condition adjustments
+            const temperatureFactor =
+                temperature >= 30 && temperature <= 40 ? 1 : 0.8;
+
+            const phFactor =
+                ph >= 6.8 && ph <= 7.5 ? 1 : 0.7;
+
+            gas = gas * temperatureFactor * phFactor;
+
+            totalFeed.textContent = total.toFixed(2) + " kg";
+            optimizedGas.textContent = gas.toFixed(2) + " m³";
+
+            // Identify the largest available feedstock category
+            const feeds = [
+                { name: "Vegetable Waste", amount: vegetable },
+                { name: "Fruit Waste", amount: fruit },
+                { name: "Cooked Food Waste", amount: cooked }
+            ];
+
+            feeds.sort((a, b) => b.amount - a.amount);
+
+            recommendation.textContent =
+                "Your largest available feedstock category is " +
+                feeds[0].name + " (" + feeds[0].amount.toFixed(2) +
+                " kg). Consider assessing its suitability alongside the other available feedstocks.";
+
+            if (ph >= 6.8 && ph <= 7.5 && temperature >= 30 && temperature <= 40) {
+
+                conditionMessage.textContent =
+                    "Temperature and pH are within the selected preferred ranges.";
+
+            } else {
+
+                conditionMessage.textContent =
+                    "Temperature or pH is outside the selected preferred range. Review digester conditions.";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

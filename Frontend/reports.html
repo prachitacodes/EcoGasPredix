@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | EcoGasPredix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>🌱 EcoGasPredix</h2>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="waste.html">Waste Input</a>
+                <a href="food-prediction.html">Food Waste Prediction</a>
+                <a href="forecast.html">Forecast</a>
+                <a href="history.html">Historical Data</a>
+                <a href="reports.html" class="active">Reports</a>
+                <a href="settings.html">Settings</a>
+                <a href="plants.html">Plant Management</a>
+                <a href="biogas.html">Biogas Prediction</a>
+                <a href="optimization.html">Feed Optimization</a>
+                <a href="plans.html">Subscription Plans</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Reports & Analytics</h1>
+                <p>Review your recorded food waste data and download reports.</p>
+            </header>
+
+            <section class="overview">
+                <div class="card">
+                    <h3>Total Waste Records</h3>
+                    <h2 id="reportCount">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Waste Collected</h3>
+                    <h2 id="reportWaste">0 kg</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Average Daily Waste</h3>
+                    <h2 id="reportAverage">0 kg</h2>
+                </div>
+            </section>
+
+            <section class="forecast">
+                <h2>Download Reports</h2>
+                <p>Export your available records for further analysis.</p>
+
+                <button id="downloadWasteReport">Download Waste Records (CSV)</button>
+
+                <div class="table-container">
+                    <h2>Recent Records</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Waste (kg)</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTable"></tbody>
+                    </table>
+                    <p id="reportEmpty">No records available yet.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const records = JSON.parse(localStorage.getItem("wasteRecords")) || [];
+
+        const totalWaste = records.reduce(
+            (sum, record) => sum + (Number(record.amount) || 0), 0
+        );
+
+        const daily = {};
+        records.forEach(record => {
+            daily[record.date] = (daily[record.date] || 0) + Number(record.amount || 0);
+        });
+
+        const days = Object.keys(daily).length;
+        const average = days ? totalWaste / days : 0;
+
+        document.getElementById("reportCount").textContent = records.length;
+        document.getElementById("reportWaste").textContent = totalWaste.toFixed(2) + " kg";
+        document.getElementById("reportAverage").textContent = average.toFixed(2) + " kg";
+
+        const table = document.getElementById("reportTable");
+        const empty = document.getElementById("reportEmpty");
+
+        [...records].reverse().slice(0, 10).forEach(record => {
+            const row = document.createElement("tr");
+
+            [record.date, Number(record.amount || 0) + " kg", record.type || "--"]
+                .forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+            table.appendChild(row);
+        });
+
+        empty.style.display = records.length ? "none" : "block";
+
+        document.getElementById("downloadWasteReport").addEventListener("click", () => {
+            let csv = "Date,Food Waste (kg),Category,Students,Attendance,Food Cooked (kg)\n";
+
+            records.forEach(record => {
+                const values = [
+                    record.date || "",
+                    record.amount || 0,
+                    record.type || "",
+                    record.studentCount || 0,
+                    record.attendance || 0,
+                    record.foodCooked || 0
+                ];
+
+                csv += values.map(value =>
+                    '"' + String(value).replace(/"/g, '""') + '"'
+                ).join(",") + "\n";
+            });
+
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "EcoGasPredix_Waste_Report.csv";
+            link.click();
+
+            URL.revokeObjectURL(url);
+        });
+    </script>
+
+</body>
+
+</html>

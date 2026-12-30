@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | EcoGasPredix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>🌱 EcoGasPredix</h2>
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="waste.html">Waste Input</a>
+                <a href="food-prediction.html">Food Waste Prediction</a>
+                <a href="forecast.html">Forecast</a>
+                <a href="history.html">Historical Data</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+                <a href="plants.html">Plant Management</a>
+                <a href="biogas.html">Biogas Prediction</a>
+                <a href="optimization.html">Feed Optimization</a>
+                <a href="plans.html">Subscription Plans</a>
+                <a href="profile.html" class="active">Profile</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header>
+                <h1>Profile & Settings</h1>
+                <p>Manage your operator profile.</p>
+            </header>
+            <section class="forecast">
+                <form id="profileForm">
+                    <label>Full Name</label>
+                    <input type="text" id="profileName" placeholder="Enter your name">
+                    <label>Email</label>
+                    <input type="email" id="profileEmail" placeholder="Enter email">
+                    <label>Organization / Plant Name</label>
+                    <input type="text" id="organization" placeholder="Enter organization">
+                    <button type="submit">Save Profile</button>
+                </form>
+                <p id="profileMessage"></p>
+            </section>
+        </main>
+    </div>
+    <script>
+        const fields = ['profileName', 'profileEmail', 'organization'];
+
+        fields.forEach(id => {
+            document.getElementById(id).value = localStorage.getItem(id) || '';
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', e => {
+            e.preventDefault();
+            fields.forEach(id => {
+                localStorage.setItem(id, document.getElementById(id).value);
+            });
+            document.getElementById('profileMessage').textContent = 'Profile saved successfully!';
+        });
+    </script>
+</body>
+
+</html>
