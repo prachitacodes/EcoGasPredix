@@ -1,7 +1,5 @@
-
 import os
 import pandas as pd
-
 
 # ==========================================
 # 1. LOAD WASTE DATASET
@@ -9,17 +7,13 @@ import pandas as pd
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-FILE_PATH = os.path.join(
-    BASE_DIR, "data", "waste_data.csv"
-)
+FILE_PATH = os.path.join(BASE_DIR, "data", "waste_data.csv")
 
 
 def load_waste_data():
 
     if not os.path.exists(FILE_PATH):
-        raise FileNotFoundError(
-            f"Dataset not found: {FILE_PATH}"
-        )
+        raise FileNotFoundError(f"Dataset not found: {FILE_PATH}")
 
     return pd.read_csv(FILE_PATH)
 
@@ -28,36 +22,25 @@ def load_waste_data():
 # 2. VALIDATE WASTE DATA
 # ==========================================
 
+
 def validate_waste_data(data):
 
     data = data.copy()
 
-    waste_columns = [
-        "food_waste_kg",
-        "vegetable_waste_kg",
-        "fruit_waste_kg"
-    ]
+    waste_columns = ["food_waste_kg", "vegetable_waste_kg", "fruit_waste_kg"]
 
     for column in waste_columns:
 
         if column not in data.columns:
-            raise ValueError(
-                f"Missing column: {column}"
-            )
+            raise ValueError(f"Missing column: {column}")
 
-        data[column] = pd.to_numeric(
-            data[column], errors="coerce"
-        )
+        data[column] = pd.to_numeric(data[column], errors="coerce")
 
     if data[waste_columns].isnull().any().any():
-        raise ValueError(
-            "Missing or invalid waste quantities found."
-        )
+        raise ValueError("Missing or invalid waste quantities found.")
 
     if (data[waste_columns] < 0).any().any():
-        raise ValueError(
-            "Waste quantity cannot be negative."
-        )
+        raise ValueError("Waste quantity cannot be negative.")
 
     return data
 
@@ -66,23 +49,18 @@ def validate_waste_data(data):
 # 3. FEEDSTOCK ANALYSIS
 # ==========================================
 
+
 def analyze_feedstock(data):
 
     data = validate_waste_data(data)
 
-    waste_columns = [
-        "food_waste_kg",
-        "vegetable_waste_kg",
-        "fruit_waste_kg"
-    ]
+    waste_columns = ["food_waste_kg", "vegetable_waste_kg", "fruit_waste_kg"]
 
     totals = {}
 
     for column in waste_columns:
 
-        totals[column] = round(
-            float(data[column].sum()), 2
-        )
+        totals[column] = round(float(data[column].sum()), 2)
 
     total_waste = sum(totals.values())
 
@@ -91,21 +69,20 @@ def analyze_feedstock(data):
     for category, quantity in totals.items():
 
         percentages[category] = round(
-            (quantity / total_waste * 100)
-            if total_waste > 0 else 0,
-            2
+            (quantity / total_waste * 100) if total_waste > 0 else 0, 2
         )
 
     return {
         "total_waste_kg": round(total_waste, 2),
         "category_quantities": totals,
-        "category_percentages": percentages
+        "category_percentages": percentages,
     }
 
 
 # ==========================================
 # 4. FEED OPTIMIZATION RECOMMENDATIONS
 # ==========================================
+
 
 def optimize_feed(waste_data=None):
 
@@ -133,10 +110,7 @@ def optimize_feed(waste_data=None):
         else:
 
             # Identify dominant feedstock
-            highest_category = max(
-                quantities,
-                key=quantities.get
-            )
+            highest_category = max(quantities, key=quantities.get)
 
             recommendations.append(
                 f"{highest_category.replace('_kg', '').replace('_', ' ').title()} "
@@ -174,15 +148,12 @@ def optimize_feed(waste_data=None):
                 "These are preliminary recommendations. "
                 "Exact feed ratios require laboratory and "
                 "biogas plant operating data."
-            )
+            ),
         }
 
     except Exception as error:
 
-        return {
-            "success": False,
-            "error": str(error)
-        }
+        return {"success": False, "error": str(error)}
 
 
 # ==========================================
