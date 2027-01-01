@@ -5,8 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Food Waste Prediction | EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+    <title>EGP | Food Waste Prediction</title>
+    <link rel="stylesheet" href="CSS/food-prediction.css">
 </head>
 
 <body>
@@ -14,15 +14,25 @@
     <div class="dashboard">
 
         <aside class="sidebar">
-            <h2>🌱 EcoGasPredix</h2>
+
+            <div class="brand">
+                <div class="brand-icon">EGP</div>
+                <div>
+                    <h2>EcoGasPredix</h2>
+                    <span>Waste Intelligence</span>
+                </div>
+            </div>
 
             <nav>
+                <p class="nav-heading">MAIN MENU</p>
                 <a href="index.html">Dashboard</a>
                 <a href="waste.html">Waste Input</a>
                 <a href="food-prediction.html" class="active">Food Waste Prediction</a>
                 <a href="forecast.html">Biogas Forecast</a>
                 <a href="history.html">Historical Data</a>
                 <a href="reports.html">Reports</a>
+
+                <p class="nav-heading">MANAGEMENT</p>
                 <a href="plants.html">Plant Management</a>
                 <a href="biogas.html">Biogas Prediction</a>
                 <a href="optimization.html">Feed Optimization</a>
@@ -30,57 +40,139 @@
                 <a href="profile.html">Profile</a>
                 <a href="settings.html">Settings</a>
             </nav>
+
+            <div class="sidebar-footer">
+                <span>SMART WASTE MANAGEMENT</span>
+                <p>Turning waste into energy.</p>
+            </div>
+
         </aside>
 
         <main class="main-content">
 
-            <h1>Food Waste Generation Prediction</h1>
-            <p>Estimate future food waste using operational details and historical records.</p>
-
-            <section class="section">
-                <h2>Enter Prediction Details</h2>
-
-                <form id="foodPredictionForm">
-
-                    <label for="predictionDate">Prediction Date</label>
-                    <input type="date" id="predictionDate" required>
-
-                    <label for="totalStudents">Total Students</label>
-                    <input type="number" id="totalStudents" min="1" placeholder="e.g. 1000" required>
-
-                    <label for="attendance">Expected Attendance</label>
-                    <input type="number" id="attendance" min="0" placeholder="e.g. 850" required>
-
-                    <label for="foodCooked">Expected Food to be Cooked (kg)</label>
-                    <input type="number" id="foodCooked" min="0.1" step="0.1" placeholder="e.g. 120" required>
-
-                    <button type="submit">Predict Food Waste</button>
-
-                </form>
-            </section>
-
-            <section class="section">
-                <h2>Prediction Result</h2>
-
-                <div class="card">
-                    <h3>Expected Food Waste</h3>
-                    <h1 id="predictedFoodWaste">-- kg</h1>
-                    <p id="predictionMessage">
-                        Enter the details above to generate a prediction.
-                    </p>
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">PREDICTION / FOOD WASTE</span>
+                    <h1>Food Waste Prediction</h1>
+                    <p>Estimate future food waste using operational details and historical records.</p>
                 </div>
 
-                <p>
-                    Note: Historical records are recommended for better predictions,
-                    but 15 days of data is not compulsory.
-                </p>
+                <div class="date-display">
+                    <span>OPERATOR PANEL</span>
+                    <strong id="currentDate"></strong>
+                </div>
+            </header>
+
+            <section class="intro-banner">
+                <div>
+                    <span class="banner-label">INTELLIGENT WASTE ANALYSIS</span>
+                    <h2>Predict waste before it happens.</h2>
+                    <p>Use student attendance and food preparation details to estimate expected food waste and improve resource planning.</p>
+                </div>
+
+                <div class="banner-symbol">⌁</div>
             </section>
+
+            <div class="prediction-layout">
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <span class="eyebrow">INPUT DETAILS</span>
+                        <h2>Enter Prediction Details</h2>
+                        <p>Provide the expected operational information below.</p>
+                    </div>
+
+                    <form id="foodPredictionForm">
+
+                        <div class="form-group">
+                            <label for="predictionDate">Prediction Date <span>*</span></label>
+                            <input type="date" id="predictionDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="totalStudents">Total Students <span>*</span></label>
+                            <input type="number" id="totalStudents" min="1"
+                                placeholder="e.g. 1000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="attendance">Expected Attendance <span>*</span></label>
+                            <input type="number" id="attendance" min="0"
+                                placeholder="e.g. 850" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="foodCooked">Expected Food to be Cooked (kg) <span>*</span></label>
+                            <input type="number" id="foodCooked" min="0.1" step="0.1"
+                                placeholder="e.g. 120" required>
+                        </div>
+
+                        <button type="submit">
+                            Predict Food Waste <span>→</span>
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <section class="result-section">
+
+                    <div class="result-heading">
+                        <span class="eyebrow">AI / ML ANALYSIS</span>
+                        <h2>Prediction Result</h2>
+                        <p>Your estimated food waste will appear here.</p>
+                    </div>
+
+                    <div class="result-card">
+
+                        <span class="result-label">EXPECTED FOOD WASTE</span>
+
+                        <h1 id="predictedFoodWaste">-- kg</h1>
+
+                        <div class="result-divider"></div>
+
+                        <p id="predictionMessage">
+                            Enter the details above to generate a prediction.
+                        </p>
+
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">i</div>
+                        <div>
+                            <h3>Prediction Information</h3>
+                            <p>
+                                Historical records are recommended for better predictions,
+                                but 15 days of data is not compulsory.
+                            </p>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="page-footer">
+                <span>EGP — EcoGasPredix</span>
+                <span>Smart Waste. Sustainable Energy.</span>
+            </footer>
 
         </main>
 
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        document.getElementById("currentDate").textContent =
+            new Date().toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+    </script>
+
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>

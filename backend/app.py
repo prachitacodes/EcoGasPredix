@@ -5,6 +5,11 @@ import sys
 import json
 from urllib.parse import urlparse
 
+
+# ==========================================
+# 1. PROJECT CONFIGURATION
+# ==========================================
+
 PROJECT_ROOT = os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))
 )
@@ -14,62 +19,202 @@ if PROJECT_ROOT not in sys.path:
 
 from routes import dispatch
 
-from ai_ml.waste_analysis import analyze_waste, load_waste_data
-from ai_ml.waste_forecasting import forecast_waste
-from ai_ml.feed_optimization import optimize_feed
-from ai_ml.biogas_estimation import estimate_biogas
-
 
 HOST = "localhost"
 PORT = 8000
+MAX_REQUEST_SIZE = 1024 * 1024  # 1 MB
 
+
+# ==========================================
+# 2. BACKEND REQUEST HANDLER
+# ==========================================
 
 class EcoGasPredixHandler(BaseHTTPRequestHandler):
 
     def send_json(self, status_code, response):
-        self.send_response(status_code)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
 
-        self.wfile.write(
-            json.dumps(response, default=str).encode("utf-8")
+        response_body = json.dumps(
+            response,
+            default=str
+        ).encode("utf-8")
+
+        self.send_response(status_code)
+
+        self.send_header(
+            "Content-Type",
+            "application/json; charset=utf-8"
         )
 
-    def do_OPTIONS(self):
-        self.send_response(200)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header(
+            "Content-Length",
+            str(len(response_body))
+        )
+
+        self.send_header(
+            "Access-Control-Allow-Origin",
+            "*"
+        )
+
+        self.send_header(
+            "Access-Control-Allow-Methods",
+            "GET, POST, DELETE, OPTIONS"
+        )
+
+        self.send_header(
+            "Access-Control-Allow-Headers",
+            "Content-Type, Authorization"
+        )
+
         self.end_headers()
 
-    def do_GET(self):
-        path = urlparse(self.path).path
-        dispatch(self, "GET", path)
+        self.wfile.write(response_body)
 
-    def do_POST(self):
+    # ======================================
+    # CORS PREFLIGHT
+    # ======================================
+
+    def do_OPTIONS(self):
+
+        self.send_response(200)
+
+        self.send_header(
+            "Access-Control-Allow-Origin",
+            "*"
+        )
+
+        self.send_header(
+            "Access-Control-Allow-Methods",
+            "GET, POST, DELETE, OPTIONS"
+        )
+
+        self.send_header(
+            "Access-Control-Allow-Headers",
+            "Content-Type, Authorization"
+        )
+
+        self.end_headers()
+
+    # ======================================
+    # GET REQUEST
+    # ======================================
+
+    def do_GET(self):
+
         path = urlparse(self.path).path
 
         try:
-            length = int(self.headers.get("Content-Length", 0))
+            dispatch(
+                self,
+                "GET",
+                path
+            )
+
+        except Exception as error:
+
+            print("GET Error:", error)
+
+            self.send_json(500, {
+                "success": False,
+                "message": "Internal server error"
+            })
+
+    # ======================================
+    # POST REQUEST
+    # ======================================
+
+    def do_POST(self):
+
+        path = urlparse(self.path).path
+
+        try:
+
+            length = int(
+                self.headers.get("Content-Length", 0)
+            )
+
+            if length < 0 or length > MAX_REQUEST_SIZE:
+                return self.send_json(413, {
+                    "success": False,
+                    "message": "Request body too large"
+                })
+
             body = self.rfile.read(length)
 
-            data = json.loads(body.decode("utf-8")) if body else {}
+            data = json.loads(
+                body.decode("utf-8")
+            ) if body else {}
 
-            dispatch(self, "POST", path, data)
+            if not isinstance(data, dict):
+                return self.send_json(400, {
+                    "success": False,
+                    "message": "JSON body must be an object"
+                })
 
-        except json.JSONDecodeError:
+            dispatch(
+                self,
+                "POST",
+                path,
+                data
+            )
+
+        except (json.JSONDecodeError, UnicodeDecodeError):
+
             self.send_json(400, {
                 "success": False,
-                "message": "Invalid JSON"
+                "message": "Invalid JSON request"
+            })
+
+        except (ValueError, TypeError):
+
+            self.send_json(400, {
+                "success": False,
+                "message": "Invalid request data"
+            })
+
+        except Exception as error:
+
+            print("POST Error:", error)
+
+            self.send_json(500, {
+                "success": False,
+                "message": "Internal server error"
+            })
+
+    # ======================================
+    # DELETE REQUEST
+    # ======================================
+
+    def do_DELETE(self):
+
+        path = urlparse(self.path).path
+
+        try:
+            dispatch(
+                self,
+                "DELETE",
+                path
+            )
+
+        except Exception as error:
+
+            print("DELETE Error:", error)
+
+            self.send_json(500, {
+                "success": False,
+                "message": "Internal server error"
             })
 
 
+# ==========================================
+# 3. START SERVER
+# ==========================================
+
 if __name__ == "__main__":
 
-    server = HTTPServer((HOST, PORT), EcoGasPredixHandler)
+    server = HTTPServer(
+        (HOST, PORT),
+        EcoGasPredixHandler
+    )
 
     print("================================")
     print("       EcoGasPredix Backend")
@@ -79,6 +224,9 @@ if __name__ == "__main__":
 
     try:
         server.serve_forever()
+
     except KeyboardInterrupt:
         print("\nServer stopped.")
+
+    finally:
         server.server_close()

@@ -1,18 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings | EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Settings | EGP</title>
+    <link rel="stylesheet" href="css/settings.css">
 </head>
 
 <body>
+
     <div class="dashboard">
 
         <aside class="sidebar">
-            <h2>🌱 EcoGasPredix</h2>
+
+            <div class="brand">
+                <h2>EGP</h2>
+                <p>EcoGasPredix</p>
+            </div>
 
             <nav>
                 <a href="index.html">Dashboard</a>
@@ -32,36 +38,79 @@
         </aside>
 
         <main class="main-content">
-            <header>
-                <h1>Settings</h1>
-                <p>Manage your EcoGasPredix dashboard preferences.</p>
+
+            <header class="page-header">
+                <div>
+                    <span class="eyebrow">PREFERENCES & CONFIGURATION</span>
+                    <h1>Settings</h1>
+                    <p>Manage your EcoGasPredix dashboard preferences.</p>
+                </div>
+
+                <div class="header-tag">
+                    <span class="status-dot"></span>
+                    Configuration
+                </div>
             </header>
 
-            <section class="forecast">
-                <h2>General Preferences</h2>
+            <section class="settings-section">
+
+                <div class="section-heading">
+                    <span class="eyebrow">GENERAL CONFIGURATION</span>
+                    <h2>General Preferences</h2>
+                    <p>Customize your organization details and dashboard settings.</p>
+                </div>
 
                 <form id="settingsForm">
-                    <label for="plantName">Plant / Organization Name</label>
-                    <input type="text" id="plantName" placeholder="Enter plant name">
 
-                    <label for="unit">Waste Measurement Unit</label>
-                    <select id="unit">
-                        <option value="kg">Kilograms (kg)</option>
-                        <option value="tonnes">Tonnes</option>
-                    </select>
+                    <div class="form-group">
+                        <label for="plantName">Plant / Organization Name</label>
+                        <input
+                            type="text"
+                            id="plantName"
+                            placeholder="Enter plant name"
+                        >
+                        <small>Enter the name of your plant or organization.</small>
+                    </div>
 
-                    <label for="notifications">Notifications</label>
-                    <select id="notifications">
-                        <option value="enabled">Enabled</option>
-                        <option value="disabled">Disabled</option>
-                    </select>
+                    <div class="form-group">
+                        <label for="unit">Waste Measurement Unit</label>
+                        <select id="unit">
+                            <option value="kg">Kilograms (kg)</option>
+                            <option value="tonnes">Tonnes</option>
+                        </select>
+                        <small>Choose your preferred unit for waste measurement.</small>
+                    </div>
 
-                    <button type="submit">Save Settings</button>
+                    <div class="form-group">
+                        <label for="notifications">Notifications</label>
+                        <select id="notifications">
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                        <small>Control your dashboard notification preference.</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit">Save Settings</button>
+                    </div>
+
+                    <p id="settingsMessage" class="settings-message"></p>
+
                 </form>
 
-                <p id="settingsMessage" style="margin-top:15px;"></p>
             </section>
+
+            <div class="info-note">
+                <span class="note-icon">i</span>
+                <p>Your preferences are stored locally in this browser.</p>
+            </div>
+
+            <footer class="page-footer">
+                <p>EGP — EcoGasPredix | Dashboard Settings</p>
+            </footer>
+
         </main>
+
     </div>
 
     <script>
@@ -92,6 +141,8 @@
         });
     </script>
 
-</body>
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
 
+</body>
 </html>

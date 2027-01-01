@@ -1,3 +1,4 @@
+
 import os
 import pandas as pd
 
@@ -22,12 +23,16 @@ def load_waste_data():
 # 2. CLEAN WASTE DATA
 # ==========================================
 
-
 def clean_waste_data(data):
 
     data = data.copy()
 
-    required_columns = ["date", "food_waste_kg", "vegetable_waste_kg", "fruit_waste_kg"]
+    required_columns = [
+        "date",
+        "food_waste_kg",
+        "vegetable_waste_kg",
+        "fruit_waste_kg"
+    ]
 
     for column in required_columns:
         if column not in data.columns:
@@ -35,7 +40,11 @@ def clean_waste_data(data):
 
     data["date"] = pd.to_datetime(data["date"], errors="coerce")
 
-    waste_columns = ["food_waste_kg", "vegetable_waste_kg", "fruit_waste_kg"]
+    waste_columns = [
+        "food_waste_kg",
+        "vegetable_waste_kg",
+        "fruit_waste_kg"
+    ]
 
     for column in waste_columns:
         data[column] = pd.to_numeric(data[column], errors="coerce")
@@ -56,24 +65,42 @@ def clean_waste_data(data):
 # 3. BASIC WASTE ANALYSIS
 # ==========================================
 
-
 def analyze_waste(data):
 
     data = clean_waste_data(data)
 
-    waste_columns = ["food_waste_kg", "vegetable_waste_kg", "fruit_waste_kg"]
+    waste_columns = [
+        "food_waste_kg",
+        "vegetable_waste_kg",
+        "fruit_waste_kg"
+    ]
+
+    # Check for empty dataset
+    if data.empty:
+        return {
+            "success": False,
+            "error": "No valid waste records available for analysis."
+        }
 
     analysis = {}
 
     analysis["total_records"] = int(len(data))
 
-    analysis["total_waste_kg"] = round(float(data["total_waste_kg"].sum()), 2)
+    analysis["total_waste_kg"] = round(
+        float(data["total_waste_kg"].sum()), 2
+    )
 
-    analysis["average_daily_waste_kg"] = round(float(data["total_waste_kg"].mean()), 2)
+    analysis["average_daily_waste_kg"] = round(
+        float(data["total_waste_kg"].mean()), 2
+    )
 
-    analysis["minimum_daily_waste_kg"] = round(float(data["total_waste_kg"].min()), 2)
+    analysis["minimum_daily_waste_kg"] = round(
+        float(data["total_waste_kg"].min()), 2
+    )
 
-    analysis["maximum_daily_waste_kg"] = round(float(data["total_waste_kg"].max()), 2)
+    analysis["maximum_daily_waste_kg"] = round(
+        float(data["total_waste_kg"].max()), 2
+    )
 
     # Category-wise analysis
     category_analysis = {}
@@ -97,7 +124,10 @@ def analyze_waste(data):
     analysis["category_analysis"] = category_analysis
 
     # Highest waste category
-    highest_category = max(waste_columns, key=lambda column: data[column].sum())
+    highest_category = max(
+        waste_columns,
+        key=lambda column: data[column].sum()
+    )
 
     analysis["highest_waste_category"] = highest_category
 
@@ -109,26 +139,41 @@ def analyze_waste(data):
         daily_records.append(
             {
                 "date": row["date"].strftime("%Y-%m-%d"),
-                "total_waste_kg": round(float(row["total_waste_kg"]), 2),
+                "total_waste_kg": round(
+                    float(row["total_waste_kg"]), 2
+                ),
             }
         )
 
     analysis["daily_records"] = daily_records
 
-    return {"success": True, "analysis": analysis}
+    return {
+        "success": True,
+        "analysis": analysis
+    }
 
 
 # ==========================================
 # 4. WASTE TREND ANALYSIS
 # ==========================================
 
-
 def analyze_waste_trend(data):
 
     data = clean_waste_data(data)
 
+    # Check for empty dataset
+    if data.empty:
+        return {
+            "success": False,
+            "error": "No valid waste records available for trend analysis."
+        }
+
+    # At least 2 records are required
     if len(data) < 2:
-        raise ValueError("At least 2 records are required for trend analysis.")
+        return {
+            "success": False,
+            "error": "At least 2 records are required for trend analysis."
+        }
 
     first_waste = float(data.iloc[0]["total_waste_kg"])
 
@@ -138,8 +183,10 @@ def analyze_waste_trend(data):
 
     if change > 0:
         trend = "Increasing"
+
     elif change < 0:
         trend = "Decreasing"
+
     else:
         trend = "Stable"
 

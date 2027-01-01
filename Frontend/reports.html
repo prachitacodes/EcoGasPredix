@@ -1,18 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reports | EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Reports & Analytics | EGP</title>
+    <link rel="stylesheet" href="css/reports.css">
 </head>
 
 <body>
+
     <div class="dashboard">
 
         <aside class="sidebar">
-            <h2>🌱 EcoGasPredix</h2>
+
+            <div class="brand">
+                <h2>EGP</h2>
+                <p>EcoGasPredix</p>
+            </div>
 
             <nav>
                 <a href="index.html">Dashboard</a>
@@ -32,50 +38,117 @@
         </aside>
 
         <main class="main-content">
-            <header>
-                <h1>Reports & Analytics</h1>
-                <p>Review your recorded food waste data and download reports.</p>
+
+            <header class="page-header">
+                <div>
+                    <span class="eyebrow">DATA INSIGHTS</span>
+                    <h1>Reports & Analytics</h1>
+                    <p>Review your recorded food waste data and download detailed reports.</p>
+                </div>
+
+                <div class="header-tag">
+                    <span class="status-dot"></span>
+                    Analytics Overview
+                </div>
             </header>
 
             <section class="overview">
+
                 <div class="card">
-                    <h3>Total Waste Records</h3>
+                    <div class="card-label">
+                        <span>Total Waste Records</span>
+                        <span class="card-icon">01</span>
+                    </div>
                     <h2 id="reportCount">0</h2>
+                    <p>Total recorded entries</p>
                 </div>
 
                 <div class="card">
-                    <h3>Total Waste Collected</h3>
+                    <div class="card-label">
+                        <span>Total Waste Collected</span>
+                        <span class="card-icon">02</span>
+                    </div>
                     <h2 id="reportWaste">0 kg</h2>
+                    <p>Overall waste collected</p>
                 </div>
 
                 <div class="card">
-                    <h3>Average Daily Waste</h3>
+                    <div class="card-label">
+                        <span>Average Daily Waste</span>
+                        <span class="card-icon">03</span>
+                    </div>
                     <h2 id="reportAverage">0 kg</h2>
+                    <p>Average waste per day</p>
                 </div>
+
             </section>
 
-            <section class="forecast">
-                <h2>Download Reports</h2>
-                <p>Export your available records for further analysis.</p>
+            <section class="report-section">
 
-                <button id="downloadWasteReport">Download Waste Records (CSV)</button>
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">REPORT EXPORT</span>
+                        <h2>Download Reports</h2>
+                        <p>Export your available waste records for further analysis.</p>
+                    </div>
+                </div>
+
+                <div class="download-card">
+
+                    <div class="download-info">
+                        <div class="download-icon">CSV</div>
+
+                        <div>
+                            <h3>Waste Collection Report</h3>
+                            <p>Download your complete waste records in CSV format.</p>
+                        </div>
+                    </div>
+
+                    <button id="downloadWasteReport">
+                        Download Waste Records
+                        <span>↓</span>
+                    </button>
+
+                </div>
 
                 <div class="table-container">
-                    <h2>Recent Records</h2>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Waste (kg)</th>
-                                <th>Category</th>
-                            </tr>
-                        </thead>
-                        <tbody id="reportTable"></tbody>
-                    </table>
+
+                    <div class="table-heading">
+                        <div>
+                            <span class="eyebrow">LATEST ACTIVITY</span>
+                            <h2>Recent Records</h2>
+                            <p>Your latest 10 waste collection entries.</p>
+                        </div>
+
+                        <span class="record-label">Recent Data</span>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Waste (kg)</th>
+                                    <th>Category</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reportTable"></tbody>
+                        </table>
+                    </div>
+
                     <p id="reportEmpty">No records available yet.</p>
+
                 </div>
+
             </section>
+
+            <footer class="page-footer">
+                <p>EGP — EcoGasPredix | Reports & Analytics</p>
+            </footer>
+
         </main>
+
     </div>
 
     <script>
@@ -86,6 +159,7 @@
         );
 
         const daily = {};
+
         records.forEach(record => {
             daily[record.date] = (daily[record.date] || 0) + Number(record.amount || 0);
         });
@@ -116,6 +190,7 @@
         empty.style.display = records.length ? "none" : "block";
 
         document.getElementById("downloadWasteReport").addEventListener("click", () => {
+
             let csv = "Date,Food Waste (kg),Category,Students,Attendance,Food Cooked (kg)\n";
 
             records.forEach(record => {
@@ -145,6 +220,8 @@
         });
     </script>
 
-</body>
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
 
+</body>
 </html>

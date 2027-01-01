@@ -1,0 +1,4 @@
+waste_type,ts_fraction,vs_fraction,bmp_ml_ch4_g_vs,methane_fraction
+food_waste,0.16,0.89,396,
+vegetable_waste,0.125,0.83,283,
+fruit_waste,0.175,0.80,330.6,

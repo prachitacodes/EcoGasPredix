@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Historical Data | EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Historical Data | EGP</title>
+    <link rel="stylesheet" href="css/history.css">
 </head>
 
 <body>
@@ -13,8 +14,10 @@
     <div class="dashboard">
 
         <aside class="sidebar">
-            <h2>🌱 EcoGasPredix</h2>
-
+            <div class="brand">
+                <h2>EGP</h2>
+                <p>EcoGasPredix</p>
+            </div>
 
             <nav>
                 <a href="index.html">Dashboard</a>
@@ -30,68 +33,120 @@
                 <a href="plans.html">Subscription Plans</a>
                 <a href="profile.html">Profile</a>
             </nav>
-
         </aside>
 
         <main class="main-content">
 
-            <header>
-                <h1>Historical Data</h1>
-                <div class="overview">
-
-                    <div class="card">
-                        <h3>Total Entries</h3>
-                        <h2 id="historyCount">0</h2>
-                    </div>
-
-                    <div class="card">
-                        <h3>Total Waste Collected</h3>
-                        <h2 id="historyTotal">0 kg</h2>
-                    </div>
-
-                    <div class="card">
-                        <h3>Average Daily Waste</h3>
-                        <h2 id="historyAverage">0 kg</h2>
-                    </div>
-
+            <header class="page-header">
+                <div>
+                    <span class="eyebrow">DATA MANAGEMENT</span>
+                    <h1>Historical Data</h1>
+                    <p>Monitor and review your previously collected waste records.</p>
                 </div>
-                <p>View previously collected food waste records.</p>
+
+                <div class="header-tag">
+                    <span class="status-dot"></span>
+                    Record History
+                </div>
             </header>
 
-            <section class="forecast">
+            <section class="overview">
 
-                <h2>Waste Collection Records</h2>
-
-                <div class="table-container">
-                    <button id="resetData">Reset All Data</button>
-                    <input type="text" id="historySearch" placeholder="Search by date or waste category...">
-                    <button id="clearSearch">Clear Search</button>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Waste (kg)</th>
-                                <th>Category</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="historyTable">
-                        </tbody>
-                    </table>
+                <div class="card">
+                    <div class="card-label">
+                        <span>Total Entries</span>
+                        <span class="card-icon">01</span>
+                    </div>
+                    <h2 id="historyCount">0</h2>
+                    <p>Recorded waste entries</p>
                 </div>
 
-                <p id="noRecords">
-                    No waste records available yet.
-                </p>
+                <div class="card">
+                    <div class="card-label">
+                        <span>Total Waste Collected</span>
+                        <span class="card-icon">02</span>
+                    </div>
+                    <h2 id="historyTotal">0 kg</h2>
+                    <p>Overall collected waste</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">
+                        <span>Average Daily Waste</span>
+                        <span class="card-icon">03</span>
+                    </div>
+                    <h2 id="historyAverage">0 kg</h2>
+                    <p>Average waste per entry</p>
+                </div>
 
             </section>
+
+            <section class="history-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">RECORD OVERVIEW</span>
+                        <h2>Waste Collection Records</h2>
+                        <p>Search and manage your historical waste collection data.</p>
+                    </div>
+                    <span class="record-label">Historical Records</span>
+                </div>
+
+                <div class="table-container">
+
+                    <div class="table-toolbar">
+
+                        <div class="search-group">
+                            <input
+                                type="text"
+                                id="historySearch"
+                                placeholder="Search by date or waste category..."
+                            >
+
+                            <button id="clearSearch" class="clear-btn">
+                                Clear Search
+                            </button>
+                        </div>
+
+                        <button id="resetData" class="reset-btn">
+                            Reset All Data
+                        </button>
+
+                    </div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Waste (kg)</th>
+                                    <th>Category</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="historyTable">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="noRecords">
+                        No waste records available yet.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                <p>EGP — EcoGasPredix | Waste Data Management</p>
+            </footer>
 
         </main>
 
     </div>
 
-    <script src="script.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
-
 </html>

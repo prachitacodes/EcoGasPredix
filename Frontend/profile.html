@@ -1,17 +1,25 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Profile | EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="css/profile.css">
 </head>
 
 <body>
+
     <div class="dashboard">
+
+        <!-- SIDEBAR -->
         <aside class="sidebar">
+
             <h2>🌱 EcoGasPredix</h2>
+
             <nav>
                 <a href="index.html">Dashboard</a>
                 <a href="waste.html">Waste Input</a>
@@ -26,41 +34,130 @@
                 <a href="plans.html">Subscription Plans</a>
                 <a href="profile.html" class="active">Profile</a>
             </nav>
+
         </aside>
+
+        <!-- MAIN CONTENT -->
         <main class="main-content">
+
             <header>
                 <h1>Profile & Settings</h1>
-                <p>Manage your operator profile.</p>
+                <p>Manage your operator profile and organization details.</p>
             </header>
-            <section class="forecast">
-                <form id="profileForm">
-                    <label>Full Name</label>
-                    <input type="text" id="profileName" placeholder="Enter your name">
-                    <label>Email</label>
-                    <input type="email" id="profileEmail" placeholder="Enter email">
-                    <label>Organization / Plant Name</label>
-                    <input type="text" id="organization" placeholder="Enter organization">
-                    <button type="submit">Save Profile</button>
-                </form>
-                <p id="profileMessage"></p>
+
+            <!-- PROFILE SECTION -->
+            <section class="profile-layout">
+
+                <div class="profile-heading">
+
+                    <div class="profile-avatar">
+                        <span>👤</span>
+                    </div>
+
+                    <div>
+                        <h2>Operator Profile</h2>
+                        <p>Keep your account information up to date.</p>
+                    </div>
+
+                </div>
+
+                <div class="profile-card">
+
+                    <div class="section-title">
+                        <h2>Personal Information</h2>
+                        <p>Update your basic profile details below.</p>
+                    </div>
+
+                    <form id="profileForm">
+
+                        <div class="form-group">
+                            <label for="profileName">Full Name</label>
+                            <input
+                                type="text"
+                                id="profileName"
+                                placeholder="Enter your full name"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileEmail">Email Address</label>
+                            <input
+                                type="email"
+                                id="profileEmail"
+                                placeholder="Enter your email address"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organization">Organization / Plant Name</label>
+                            <input
+                                type="text"
+                                id="organization"
+                                placeholder="Enter organization or plant name"
+                            >
+                        </div>
+
+                        <button type="submit">
+                            Save Profile
+                        </button>
+
+                    </form>
+
+                    <p id="profileMessage" role="status"></p>
+
+                </div>
+
+                <div class="profile-note">
+                    <span>ℹ</span>
+                    <p>
+                        Your profile information is currently stored
+                        in this browser using LocalStorage.
+                    </p>
+                </div>
+
             </section>
+
         </main>
+
     </div>
+
+    <!-- PROFILE JAVASCRIPT -->
     <script>
-        const fields = ['profileName', 'profileEmail', 'organization'];
+
+        const fields = [
+            'profileName',
+            'profileEmail',
+            'organization'
+        ];
 
         fields.forEach(id => {
-            document.getElementById(id).value = localStorage.getItem(id) || '';
+            document.getElementById(id).value =
+                localStorage.getItem(id) || '';
         });
 
-        document.getElementById('profileForm').addEventListener('submit', e => {
-            e.preventDefault();
-            fields.forEach(id => {
-                localStorage.setItem(id, document.getElementById(id).value);
+        document.getElementById('profileForm')
+            .addEventListener('submit', e => {
+
+                e.preventDefault();
+
+                fields.forEach(id => {
+                    localStorage.setItem(
+                        id,
+                        document.getElementById(id).value
+                    );
+                });
+
+                document.getElementById('profileMessage')
+                    .textContent = 'Profile saved successfully!';
+
             });
-            document.getElementById('profileMessage').textContent = 'Profile saved successfully!';
-        });
+
     </script>
+
+    <!-- EXISTING PROJECT SCRIPTS -->
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+
 </body>
 
 </html>

@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Waste Input | EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+    <title>EGP | Waste Input</title>
+    <link rel="stylesheet" href="css/waste.css">
 </head>
 
 <body>
@@ -13,16 +14,24 @@
     <div class="dashboard">
 
         <aside class="sidebar">
-            <h2>🌱 EcoGasPredix</h2>
-
+            <div class="brand">
+                <div class="brand-icon">EGP</div>
+                <div>
+                    <h2>EcoGasPredix</h2>
+                    <span>Waste Intelligence</span>
+                </div>
+            </div>
 
             <nav>
+                <p class="nav-heading">MAIN MENU</p>
                 <a href="index.html">Dashboard</a>
                 <a href="waste.html" class="active">Waste Input</a>
                 <a href="food-prediction.html">Food Waste Prediction</a>
                 <a href="forecast.html">Forecast</a>
                 <a href="history.html">Historical Data</a>
                 <a href="reports.html">Reports</a>
+
+                <p class="nav-heading">MANAGEMENT</p>
                 <a href="settings.html">Settings</a>
                 <a href="plants.html">Plant Management</a>
                 <a href="biogas.html">Biogas Prediction</a>
@@ -31,71 +40,123 @@
                 <a href="profile.html">Profile</a>
             </nav>
 
+            <div class="sidebar-footer">
+                <span>SMART WASTE MANAGEMENT</span>
+                <p>Turning waste into energy.</p>
+            </div>
         </aside>
 
         <main class="main-content">
 
-            <header>
-                <h1>Daily Waste Input</h1>
-                <p>Enter daily food preparation and waste collection details.</p>
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">DATA MANAGEMENT / WASTE INPUT</span>
+                    <h1>Daily Waste Input</h1>
+                    <p>Record daily food preparation and collected waste details.</p>
+                </div>
+
+                <div class="date-display">
+                    <span>OPERATOR PANEL</span>
+                    <strong id="currentDate"></strong>
+                </div>
             </header>
 
-            <section class="forecast">
+            <section class="intro-banner">
+                <div>
+                    <span class="banner-label">WASTE COLLECTION</span>
+                    <h2>Keep your waste records accurate.</h2>
+                    <p>Enter daily collection information to support reliable waste analysis and biogas prediction.</p>
+                </div>
+                <div class="banner-symbol">♻</div>
+            </section>
 
-                <h2>Waste Collection Details</h2>
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">NEW RECORD</span>
+                        <h2>Waste Collection Details</h2>
+                        <p>Fill in the information below to save a collection record.</p>
+                    </div>
+                    <span class="required-note">* Required fields</span>
+                </div>
 
                 <form id="wasteForm">
 
-                    <div class="form-group">
-                        <label for="wasteDate">Collection Date</label>
-                        <input type="date" id="wasteDate" required>
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="wasteDate">Collection Date <span>*</span></label>
+                            <input type="date" id="wasteDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wasteType">Waste Category <span>*</span></label>
+                            <select id="wasteType" required>
+                                <option value="">Select waste category</option>
+                                <option value="Vegetable Waste">Vegetable Waste</option>
+                                <option value="Fruit Waste">Fruit Waste</option>
+                                <option value="Cooked Food Waste">Cooked Food Waste</option>
+                                <option value="Mixed Food Waste">Mixed Food Waste</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentCount">Total Number of Students</label>
+                            <input type="number" id="studentCount" min="0"
+                                placeholder="Enter total students">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="attendance">Number of Students Present</label>
+                            <input type="number" id="attendance" min="0"
+                                placeholder="Enter attendance">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="foodCooked">Total Food Cooked (kg)</label>
+                            <input type="number" id="foodCooked" min="0" step="0.01"
+                                placeholder="Enter food quantity">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wasteAmount">Actual Food Waste Collected (kg) <span>*</span></label>
+                            <input type="number" id="wasteAmount" min="0.01" step="0.01"
+                                placeholder="Enter actual waste quantity" required>
+                        </div>
+
                     </div>
 
-                    <div class="form-group">
-                        <label for="studentCount">Total Number of Students</label>
-                        <input type="number" id="studentCount" min="0" placeholder="Enter total students">
+                    <div class="form-footer">
+                        <p>Make sure the entered values are accurate before saving.</p>
+                        <button type="submit">Save Waste Record <span>→</span></button>
                     </div>
-
-                    <div class="form-group">
-                        <label for="attendance">Number of Students Present</label>
-                        <input type="number" id="attendance" min="0" placeholder="Enter attendance">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="foodCooked">Total Food Cooked (kg)</label>
-                        <input type="number" id="foodCooked" min="0" step="0.01" placeholder="Enter food quantity">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="wasteAmount">Actual Food Waste Collected (kg)</label>
-                        <input type="number" id="wasteAmount" min="0.01" step="0.01"
-                            placeholder="Enter actual waste quantity" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="wasteType">Waste Category</label>
-                        <select id="wasteType" required>
-                            <option value="">Select waste category</option>
-                            <option value="Vegetable Waste">Vegetable Waste</option>
-                            <option value="Fruit Waste">Fruit Waste</option>
-                            <option value="Cooked Food Waste">Cooked Food Waste</option>
-                            <option value="Mixed Food Waste">Mixed Food Waste</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-
-                    <button type="submit">Save Waste Record</button>
 
                 </form>
 
             </section>
 
+            <footer class="page-footer">
+                <span>EGP — EcoGasPredix</span>
+                <span>Smart Waste. Sustainable Energy.</span>
+            </footer>
+
         </main>
 
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        document.getElementById("currentDate").textContent =
+            new Date().toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+    </script>
+
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
-
 </html>

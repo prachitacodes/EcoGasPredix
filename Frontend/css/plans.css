@@ -1,0 +1,260 @@
+
+/* ==========================================
+   EcoGasPredix - Subscription Plans
+   Premium Forest Green Theme
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green-dark: #173c30;
+    --green: #285b45;
+    --cream: #f5f3eb;
+    --white: #ffffff;
+    --text: #263b32;
+    --muted: #718078;
+    --border: #dce4dc;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--green-dark);
+    color: white;
+    padding: 30px 18px;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 35px;
+    padding: 0 10px;
+    color: #f2f1e8;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 12px 14px;
+    color: #d1ddd5;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: 0.25s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #315e49;
+    color: white;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    padding: 38px 42px;
+    min-width: 0;
+}
+
+.main-content header {
+    margin-bottom: 35px;
+}
+
+.main-content header h1 {
+    font-size: 30px;
+    color: var(--green-dark);
+    margin-bottom: 9px;
+    font-weight: 700;
+}
+
+.main-content header p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* SUBSCRIPTION GRID */
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* PLAN CARDS */
+
+.overview .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px 22px;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 18px rgba(27, 57, 42, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.overview .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(27, 57, 42, 0.12);
+    border-color: #a9bcae;
+}
+
+.overview .card h2 {
+    font-size: 21px;
+    color: var(--green-dark);
+    margin-bottom: 22px;
+}
+
+.overview .card h1 {
+    font-size: 30px;
+    color: var(--green);
+    margin-bottom: 25px;
+    white-space: nowrap;
+}
+
+.overview .card h1 small {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.overview .card p {
+    font-size: 13px;
+    color: #617168;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf0eb;
+    line-height: 1.5;
+}
+
+.overview .card p::before {
+    content: "✓";
+    color: var(--green);
+    font-weight: 700;
+    margin-right: 9px;
+}
+
+/* PLAN BUTTON */
+
+.overview .card button {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px 10px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.overview .card button:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+/* SELECTED PLAN */
+
+.forecast {
+    margin-top: 35px;
+    padding: 28px 30px;
+    background: #e8eee7;
+    border: 1px solid #d4e0d5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(27, 57, 42, 0.04);
+}
+
+.forecast h2 {
+    color: var(--green-dark);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.forecast h3 {
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.forecast p {
+    color: #64746a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#planPrice {
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1200px) {
+    .overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 18px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 25px 18px;
+    }
+
+    .main-content header h1 {
+        font-size: 25px;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+    .overview .card {
+        min-height: 310px;
+    }
+}

@@ -5,16 +5,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biogas Prediction | EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Biogas Production | EcoGasPredix</title>
+    <link rel="stylesheet" href="CSS/biogas.css">
 </head>
 
 <body>
 
     <div class="dashboard">
 
+        <!-- SIDEBAR -->
         <aside class="sidebar">
-            <h2>🌱 EcoGasPredix</h2>
+            <h2>EGP</h2>
 
             <nav>
                 <a href="index.html">Dashboard</a>
@@ -32,13 +33,18 @@
             </nav>
         </aside>
 
+        <!-- MAIN CONTENT -->
         <main class="main-content">
 
             <header>
                 <h1>Biogas Production Prediction</h1>
-                <p>Estimate potential biogas production using feedstock and digester conditions.</p>
+                <p>
+                    Estimate potential biogas production using feedstock
+                    characteristics and digester operating conditions.
+                </p>
             </header>
 
+            <!-- INPUT SECTION -->
             <section class="forecast">
 
                 <h2>Feedstock & Digester Details</h2>
@@ -54,16 +60,47 @@
                     </select>
 
                     <label for="feedAmount">Available Feedstock (kg)</label>
-                    <input type="number" id="feedAmount" min="0.01"
-                        step="0.01" placeholder="Enter quantity in kg" required>
+                    <input
+                        type="number"
+                        id="feedAmount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter quantity in kg"
+                        required
+                    >
 
                     <label for="temperature">Digester Temperature (°C)</label>
-                    <input type="number" id="temperature" min="0" max="100"
-                        step="0.1" placeholder="Enter temperature" required>
+                    <input
+                        type="number"
+                        id="temperature"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        placeholder="Enter temperature"
+                        required
+                    >
 
                     <label for="ph">Digester pH</label>
-                    <input type="number" id="ph" min="0" max="14"
-                        step="0.1" placeholder="e.g. 7.0" required>
+                    <input
+                        type="number"
+                        id="ph"
+                        min="0"
+                        max="14"
+                        step="0.1"
+                        placeholder="e.g. 7.0"
+                        required
+                    >
+
+                    <label for="cnRatio">C/N Ratio</label>
+                    <input
+                        type="number"
+                        id="cnRatio"
+                        min="1"
+                        max="100"
+                        step="0.1"
+                        placeholder="e.g. 25"
+                        required
+                    >
 
                     <button type="submit">Estimate Biogas</button>
 
@@ -71,6 +108,7 @@
 
             </section>
 
+            <!-- RESULT CARDS -->
             <section class="overview">
 
                 <div class="card">
@@ -85,23 +123,31 @@
 
             </section>
 
+            <!-- PREDICTION INSIGHTS -->
             <section class="forecast">
+
                 <h2>Prediction Insights</h2>
+
                 <p id="gasMessage">
-                    Enter feedstock and digester details to estimate biogas production.
+                    Enter feedstock and digester details to estimate
+                    biogas production.
                 </p>
+
             </section>
 
+            <!-- NOTE -->
             <p>
-                Note: This is an illustrative estimate. Actual biogas production
-                depends on feedstock composition, organic loading, retention time,
-                temperature, pH and other digester conditions.
+                Note: This is an illustrative estimate, not a validated
+                engineering prediction. Actual biogas production depends
+                on feedstock composition, organic loading, retention time,
+                temperature, pH, C/N ratio and other digester conditions.
             </p>
 
         </main>
 
     </div>
 
+    <!-- BIOGAS PREDICTION SCRIPT -->
     <script>
 
         document.getElementById("biogasForm").addEventListener("submit", function (event) {
@@ -112,46 +158,92 @@
             const rate = Number(document.getElementById("feedType").value);
             const temperature = Number(document.getElementById("temperature").value);
             const ph = Number(document.getElementById("ph").value);
+            const cnRatio = Number(document.getElementById("cnRatio").value);
 
             const gasResult = document.getElementById("gasResult");
             const feedResult = document.getElementById("feedResult");
             const message = document.getElementById("gasMessage");
 
-            if (amount <= 0 || temperature < 0 || temperature > 100 || ph < 0 || ph > 14) {
+            // Input validation
+            if (
+                !Number.isFinite(amount) ||
+                !Number.isFinite(rate) ||
+                !Number.isFinite(temperature) ||
+                !Number.isFinite(ph) ||
+                !Number.isFinite(cnRatio) ||
+                amount <= 0 ||
+                temperature < 0 ||
+                temperature > 100 ||
+                ph < 0 ||
+                ph > 14 ||
+                cnRatio < 1 ||
+                cnRatio > 100
+            ) {
 
-                message.textContent = "Please enter valid feedstock, temperature and pH values.";
+                message.textContent =
+                    "Please enter valid feedstock, temperature, pH and C/N ratio values.";
+
                 return;
-
             }
 
             // Illustrative temperature adjustment
-            let temperatureFactor = (temperature >= 30 && temperature <= 40) ? 1 : 0.8;
+            const temperatureFactor =
+                (temperature >= 30 && temperature <= 40) ? 1 : 0.8;
 
             // Illustrative pH adjustment
-            let phFactor = (ph >= 6.8 && ph <= 7.5) ? 1 : 0.7;
+            const phFactor =
+                (ph >= 6.8 && ph <= 7.5) ? 1 : 0.7;
 
-            // Estimated biogas production
-            const estimatedGas = amount * rate * temperatureFactor * phFactor;
+            // Existing illustrative biogas calculation
+            const estimatedGas =
+                amount * rate * temperatureFactor * phFactor;
 
+            // Display results
             gasResult.textContent = estimatedGas.toFixed(2) + " m³";
             feedResult.textContent = amount.toFixed(2) + " kg";
 
-            if (ph >= 6.8 && ph <= 7.5 && temperature >= 30 && temperature <= 40) {
+            // C/N ratio assessment
+            const cnSuitable = cnRatio >= 20 && cnRatio <= 30;
+
+            // Operating condition assessment
+            if (
+                ph >= 6.8 &&
+                ph <= 7.5 &&
+                temperature >= 30 &&
+                temperature <= 40 &&
+                cnSuitable
+            ) {
 
                 message.textContent =
-                    "Temperature and pH are within the selected preferred ranges. Conditions appear suitable for this illustrative estimate.";
+                    "Temperature, pH and C/N ratio are within the selected preferred ranges. Conditions appear suitable for this illustrative estimate.";
 
             } else {
 
-                message.textContent =
-                    "One or more operating conditions are outside the selected preferred ranges. Actual biogas production may be affected.";
+                let insights = [];
 
+                if (temperature < 30 || temperature > 40) {
+                    insights.push("Temperature is outside the selected preferred range (30–40°C).");
+                }
+
+                if (ph < 6.8 || ph > 7.5) {
+                    insights.push("pH is outside the selected preferred range (6.8–7.5).");
+                }
+
+                if (!cnSuitable) {
+                    insights.push("C/N ratio is outside the commonly used preferred range (20:1–30:1).");
+                }
+
+                message.textContent =
+                    insights.join(" ") +
+                    " Actual biogas production may be affected.";
             }
 
         });
 
     </script>
 
-</body>
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
 
+</body>
 </html>

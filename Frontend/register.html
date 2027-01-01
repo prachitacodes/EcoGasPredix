@@ -2,39 +2,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Register | EcoGasPredix</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | EGP</title>
+    <link rel="stylesheet" href="CSS/register.css">
 </head>
+
 <body>
-<main class="main-content">
-<section class="forecast" style="max-width:450px;margin:60px auto;">
-<h1>🌱 EcoGasPredix</h1>
-<h2>Create Account</h2>
-<form id="registerForm">
-<label>Full Name</label>
-<input type="text" id="name" required>
-<label>Email</label>
-<input type="email" id="regEmail" required>
-<label>Password</label>
-<input type="password" id="regPassword" minlength="6" required>
-<label>Organization</label>
-<input type="text" id="org" required>
-<button type="submit">Register</button>
-</form>
-<p><a href="login.html">Already registered? Login</a></p>
-</section>
+
+<main class="register-page">
+
+    <div class="background-overlay"></div>
+
+    <div class="register-layout">
+
+        <section class="register-info">
+            <span class="eyebrow">WELCOME TO EGP</span>
+            <h1>Powering a<br>Greener Future.</h1>
+            <p>
+                Join EcoGasPredix and explore smarter waste
+                management and sustainable energy solutions.
+            </p>
+
+            <div class="info-line"></div>
+            <span class="info-caption">WASTE TO ENERGY. ENERGY TO TOMORROW.</span>
+        </section>
+
+        <section class="register-container">
+
+            <div class="register-brand">
+                <div class="brand-logo">EGP</div>
+                <div>
+                    <h2>EGP</h2>
+                    <p>EcoGasPredix</p>
+                </div>
+            </div>
+
+            <div class="brand-divider"></div>
+
+            <div class="register-heading">
+                <span>GET STARTED</span>
+                <h1>Create Account</h1>
+                <p>Enter your details to join our platform.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword"
+                        placeholder="Create a password"
+                        minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="org">Organization</label>
+                    <input type="text" id="org"
+                        placeholder="Enter organization name" required>
+                </div>
+
+                <button type="submit" id="registerButton" class="register-button">
+                    Create Account <span>→</span>
+                </button>
+
+                <p id="registerMessage" class="register-note"></p>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="login.html">Login here</a>
+            </p>
+
+            <p class="register-note">
+                Sustainable Solutions. Smarter Tomorrow.
+            </p>
+
+        </section>
+
+    </div>
+
 </main>
+
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+
 <script>
-document.getElementById('registerForm').addEventListener('submit',e=>{
-e.preventDefault();
-localStorage.setItem('profileName',document.getElementById('name').value);
-localStorage.setItem('profileEmail',document.getElementById('regEmail').value);
-localStorage.setItem('organization',document.getElementById('org').value);
-alert('Demo registration successful! Please login.');
-location.href='login.html';
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const password = document.getElementById("regPassword").value;
+    const organization = document.getElementById("org").value.trim();
+
+    const message = document.getElementById("registerMessage");
+    const button = document.getElementById("registerButton");
+
+    message.style.color = "#b93636";
+    message.textContent = "";
+
+    if (password.length < 8) {
+        message.textContent = "Password must contain at least 8 characters.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating Account...";
+
+    try {
+
+        const result = await API.post("/api/auth/register", {
+            name: name,
+            email: email,
+            password: password,
+            organization: organization
+        });
+
+        localStorage.setItem("profileName", name);
+        localStorage.setItem("profileEmail", email);
+        localStorage.setItem("organization", organization);
+
+        message.style.color = "#247344";
+        message.textContent = result.message || "Registration successful! Redirecting to login...";
+
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 1200);
+
+    } catch(error) {
+
+        message.style.color = "#b93636";
+        message.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.innerHTML = 'Create Account <span>→</span>';
+
+    }
+
 });
 </script>
+
 </body>
 </html>

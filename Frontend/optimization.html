@@ -6,15 +6,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feed Optimization | EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/optimization.css">
 </head>
 
 <body>
 
     <div class="dashboard">
 
+        <!-- SIDEBAR -->
         <aside class="sidebar">
-            <h2>🌱 EcoGasPredix</h2>
+
+            <div class="brand">
+                <h2>EGP</h2>
+                <p>EcoGasPredix</p>
+            </div>
 
             <nav>
                 <a href="index.html">Dashboard</a>
@@ -30,83 +35,197 @@
                 <a href="plans.html">Subscription Plans</a>
                 <a href="profile.html">Profile</a>
             </nav>
+
         </aside>
 
+        <!-- MAIN CONTENT -->
         <main class="main-content">
 
-            <header>
-                <h1>Feedstock Optimization</h1>
-                <p>Explore feedstock combinations and digester operating conditions.</p>
+            <!-- HEADER -->
+            <header class="page-header">
+
+                <div>
+                    <span class="eyebrow">RESOURCE MANAGEMENT</span>
+                    <h1>Feedstock Optimization</h1>
+                    <p>
+                        Explore feedstock combinations and digester operating
+                        conditions to estimate potential biogas output.
+                    </p>
+                </div>
+
+                <div class="header-tag">
+                    <span class="status-dot"></span>
+                    Optimization Module
+                </div>
+
             </header>
 
-            <section class="forecast">
+            <!-- INPUT SECTION -->
+            <section class="optimization-section">
 
-                <h2>Available Feedstock</h2>
+                <div class="section-heading">
+                    <div>
+                        <h2>Feedstock & Digester Details</h2>
+                        <p>Enter available waste quantities and operating conditions.</p>
+                    </div>
+
+                    <span class="section-label">INPUT PARAMETERS</span>
+                </div>
 
                 <form id="optimizationForm">
 
-                    <label for="vegetableWaste">Vegetable Waste (kg)</label>
-                    <input type="number" id="vegetableWaste" min="0"
-                        step="0.1" value="0" required>
+                    <div class="form-grid">
 
-                    <label for="fruitWaste">Fruit Waste (kg)</label>
-                    <input type="number" id="fruitWaste" min="0"
-                        step="0.1" value="0" required>
+                        <div class="form-group">
+                            <label for="vegetableWaste">Vegetable Waste (kg)</label>
+                            <input
+                                type="number"
+                                id="vegetableWaste"
+                                min="0"
+                                step="0.1"
+                                value="0"
+                                required
+                            >
+                        </div>
 
-                    <label for="cookedWaste">Cooked Food Waste (kg)</label>
-                    <input type="number" id="cookedWaste" min="0"
-                        step="0.1" value="0" required>
+                        <div class="form-group">
+                            <label for="fruitWaste">Fruit Waste (kg)</label>
+                            <input
+                                type="number"
+                                id="fruitWaste"
+                                min="0"
+                                step="0.1"
+                                value="0"
+                                required
+                            >
+                        </div>
 
-                    <label for="temperature">Digester Temperature (°C)</label>
-                    <input type="number" id="temperature" min="0" max="100"
-                        step="0.1" placeholder="e.g. 35" required>
+                        <div class="form-group">
+                            <label for="cookedWaste">Cooked Food Waste (kg)</label>
+                            <input
+                                type="number"
+                                id="cookedWaste"
+                                min="0"
+                                step="0.1"
+                                value="0"
+                                required
+                            >
+                        </div>
 
-                    <label for="ph">Digester pH</label>
-                    <input type="number" id="ph" min="0" max="14"
-                        step="0.1" placeholder="e.g. 7.0" required>
+                        <div class="form-group">
+                            <label for="temperature">Digester Temperature (°C)</label>
+                            <input
+                                type="number"
+                                id="temperature"
+                                min="0"
+                                max="100"
+                                step="0.1"
+                                placeholder="e.g. 35"
+                                required
+                            >
+                        </div>
 
-                    <button type="submit">Optimize Feedstock</button>
+                        <div class="form-group">
+                            <label for="ph">Digester pH</label>
+                            <input
+                                type="number"
+                                id="ph"
+                                min="0"
+                                max="14"
+                                step="0.1"
+                                placeholder="e.g. 7.0"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit">Optimize Feedstock</button>
+                    </div>
 
                 </form>
 
             </section>
 
+            <!-- RESULT CARDS -->
             <section class="overview">
 
-                <div class="card">
-                    <h3>Total Available Feedstock</h3>
+                <div class="result-card">
+                    <div class="result-top">
+                        <span class="result-label">Total Available Feedstock</span>
+                        <span class="result-icon">FEED</span>
+                    </div>
+
                     <h2 id="totalFeed">-- kg</h2>
+                    <p>Total quantity of available organic waste</p>
                 </div>
 
-                <div class="card">
-                    <h3>Estimated Biogas Output</h3>
+                <div class="result-card">
+                    <div class="result-top">
+                        <span class="result-label">Estimated Biogas Output</span>
+                        <span class="result-icon">GAS</span>
+                    </div>
+
                     <h2 id="optimizedGas">-- m³</h2>
+                    <p>Illustrative estimated biogas production</p>
                 </div>
 
             </section>
 
-            <section class="forecast">
+            <!-- RECOMMENDATION -->
+            <section class="recommendation-section">
 
-                <h2>Optimization Recommendation</h2>
+                <div class="section-heading">
+                    <div>
+                        <h2>Optimization Recommendation</h2>
+                        <p>Feedstock analysis based on your entered quantities.</p>
+                    </div>
+                </div>
 
-                <p id="recommendation">
-                    Enter feedstock quantities and operating conditions to receive a recommendation.
-                </p>
+                <div class="recommendation-content">
 
-                <p id="conditionMessage"></p>
+                    <span class="insight-label">FEEDSTOCK INSIGHT</span>
+
+                    <p id="recommendation">
+                        Enter feedstock quantities and operating conditions
+                        to receive a recommendation.
+                    </p>
+
+                </div>
+
+                <div class="condition-content">
+
+                    <span class="insight-label">OPERATING CONDITIONS</span>
+
+                    <p id="conditionMessage">
+                        Temperature and pH assessment will appear here.
+                    </p>
+
+                </div>
 
             </section>
 
-            <p>
-                Note: These are illustrative calculations, not validated optimization
-                recommendations. Actual performance depends on feedstock composition,
-                organic loading, retention time, temperature, pH and digester conditions.
-            </p>
+            <!-- NOTE -->
+            <div class="note-section">
+                <strong>Important Note</strong>
+                <p>
+                    These are illustrative calculations, not validated
+                    optimization recommendations. Actual performance depends
+                    on feedstock composition, organic loading, retention time,
+                    temperature, pH and other digester conditions.
+                </p>
+            </div>
+
+            <footer class="page-footer">
+                EcoGasPredix | Intelligent Waste-to-Biogas Management
+            </footer>
 
         </main>
 
     </div>
 
+    <!-- OPTIMIZATION SCRIPT -->
     <script>
 
         document.getElementById("optimizationForm").addEventListener("submit", function (event) {
@@ -127,17 +246,27 @@
             const recommendation = document.getElementById("recommendation");
             const conditionMessage = document.getElementById("conditionMessage");
 
+            // Input validation
             if (
-                vegetable < 0 || fruit < 0 || cooked < 0 ||
-                total <= 0 || temperature < 0 || temperature > 100 ||
-                ph < 0 || ph > 14
+                !Number.isFinite(vegetable) ||
+                !Number.isFinite(fruit) ||
+                !Number.isFinite(cooked) ||
+                !Number.isFinite(temperature) ||
+                !Number.isFinite(ph) ||
+                vegetable < 0 ||
+                fruit < 0 ||
+                cooked < 0 ||
+                total <= 0 ||
+                temperature < 0 ||
+                temperature > 100 ||
+                ph < 0 ||
+                ph > 14
             ) {
 
                 conditionMessage.textContent =
                     "Please enter valid quantities, temperature and pH values.";
 
                 return;
-
             }
 
             // Illustrative feedstock conversion rates
@@ -147,7 +276,7 @@
 
             let gas = vegetableGas + fruitGas + cookedGas;
 
-            // Illustrative operating-condition adjustments
+            // Operating condition adjustments
             const temperatureFactor =
                 temperature >= 30 && temperature <= 40 ? 1 : 0.8;
 
@@ -156,10 +285,11 @@
 
             gas = gas * temperatureFactor * phFactor;
 
+            // Display results
             totalFeed.textContent = total.toFixed(2) + " kg";
             optimizedGas.textContent = gas.toFixed(2) + " m³";
 
-            // Identify the largest available feedstock category
+            // Identify largest feedstock category
             const feeds = [
                 { name: "Vegetable Waste", amount: vegetable },
                 { name: "Fruit Waste", amount: fruit },
@@ -173,7 +303,13 @@
                 feeds[0].name + " (" + feeds[0].amount.toFixed(2) +
                 " kg). Consider assessing its suitability alongside the other available feedstocks.";
 
-            if (ph >= 6.8 && ph <= 7.5 && temperature >= 30 && temperature <= 40) {
+            // Condition assessment
+            if (
+                ph >= 6.8 &&
+                ph <= 7.5 &&
+                temperature >= 30 &&
+                temperature <= 40
+            ) {
 
                 conditionMessage.textContent =
                     "Temperature and pH are within the selected preferred ranges.";
@@ -189,6 +325,8 @@
 
     </script>
 
-</body>
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
 
+</body>
 </html>

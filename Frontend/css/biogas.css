@@ -1,0 +1,329 @@
+
+/* ==========================================
+   EGP - Biogas Production Prediction
+   Premium Forest Green + Warm Cream Theme
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --forest: #183d2c;
+    --forest-light: #28563e;
+    --green: #52765b;
+    --cream: #f5f4eb;
+    --white: #ffffff;
+    --text: #263a2e;
+    --muted: #788579;
+    --border: #e3e8dc;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--forest);
+    color: white;
+    padding: 30px 18px;
+}
+
+.sidebar h2 {
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: #e6e9d9;
+    padding: 0 12px 27px;
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+    margin-bottom: 24px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #d0dbd0;
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: 0.25s ease;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255,255,255,0.10);
+    color: white;
+}
+
+.sidebar nav a.active {
+    background: #e9ecdf;
+    color: var(--forest);
+    font-weight: 600;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 38px 45px;
+}
+
+/* PAGE HEADER */
+
+.main-content > header {
+    margin-bottom: 32px;
+}
+
+.main-content > header::before {
+    content: "BIOGAS MANAGEMENT";
+    display: block;
+    color: #71836f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.main-content > header h1 {
+    font-size: 32px;
+    color: var(--forest);
+    margin-bottom: 10px;
+}
+
+.main-content > header p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* INPUT SECTION */
+
+.forecast {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(30,55,35,0.035);
+}
+
+.forecast h2 {
+    font-size: 21px;
+    color: var(--forest);
+    margin-bottom: 25px;
+}
+
+/* BIOGAS FORM */
+
+#biogasForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 22px;
+}
+
+#biogasForm label {
+    color: var(--forest);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#biogasForm input,
+#biogasForm select {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 15px;
+    border: 1px solid #dfe5da;
+    border-radius: 7px;
+    outline: none;
+    background: #fbfcf8;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+#biogasForm input:focus,
+#biogasForm select:focus {
+    border-color: #789477;
+    box-shadow: 0 0 0 3px rgba(82,118,91,0.10);
+}
+
+#biogasForm input::placeholder {
+    color: #a0a99e;
+}
+
+#biogasForm select {
+    cursor: pointer;
+}
+
+/* SUBMIT BUTTON */
+
+#biogasForm button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 15px;
+    background: var(--forest);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#biogasForm button:hover {
+    background: var(--forest-light);
+    transform: translateY(-2px);
+}
+
+/* RESULT CARDS */
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 27px;
+    box-shadow: 0 5px 18px rgba(30,55,35,0.035);
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(30,55,35,0.08);
+}
+
+.card h3 {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    font-size: 32px;
+    color: var(--forest);
+}
+
+/* PREDICTION INSIGHTS */
+
+#gasMessage {
+    color: #667568;
+    font-size: 14px;
+    line-height: 1.8;
+    background: #f4f7f0;
+    border-left: 4px solid #789477;
+    border-radius: 5px;
+    padding: 17px 20px;
+}
+
+/* NOTE */
+
+.main-content > p {
+    background: #edf1e8;
+    border: 1px solid #dfe6d9;
+    border-radius: 8px;
+    padding: 17px 20px;
+    color: #687767;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 750px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+    }
+
+    .main-content {
+        padding: 25px 18px;
+    }
+
+    #biogasForm {
+        grid-template-columns: 1fr;
+    }
+
+    #biogasForm button {
+        grid-column: 1;
+        width: 100%;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast {
+        padding: 23px 18px;
+    }
+}
+
+@media (max-width: 450px) {
+    .main-content > header h1 {
+        font-size: 26px;
+    }
+
+    .card h2 {
+        font-size: 27px;
+    }
+}
+

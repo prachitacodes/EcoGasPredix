@@ -1,43 +1,186 @@
-<!-- login.html -->
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Login | EGP</title>
+    <link rel="stylesheet" href="CSS/login.css">
 </head>
 
 <body>
-    <main class="main-content">
-        <section class="forecast" style="max-width:450px;margin:70px auto;">
-            <h1>🌱 EcoGasPredix</h1>
-            <h2>Welcome Back</h2>
-            <p>Login to your account</p>
-            <form id="loginForm">
-                <label>Email Address</label>
-                <input type="email" id="email" required placeholder="Enter email">
-                <label>Password</label>
-                <input type="password" id="password" required placeholder="Enter password">
-                <label>Login As</label>
-                <select id="role">
-                    <option value="operator">Plant Operator</option>
-                    <option value="admin">Platform Admin</option>
-                </select>
-                <button type="submit">Login</button>
-            </form>
-            <p><a href="register.html">Create an account</a></p>
-        </section>
+
+    <main class="login-page">
+
+        <div class="background-overlay"></div>
+
+        <div class="login-layout">
+
+            <!-- LEFT TAGLINE -->
+            <div class="login-tagline">
+                <span class="tagline-line"></span>
+                <p>Turn Waste into Energy</p>
+            </div>
+
+            <!-- LOGIN CARD -->
+            <section class="login-container">
+
+                <div class="login-brand">
+                    <div class="login-logo">EGP</div>
+                    <h1>EGP</h1>
+                    <p>Smart Waste Management & Biogas Prediction</p>
+                </div>
+
+                <div class="brand-divider">
+                    <span></span>
+                    <span class="divider-leaf">✦</span>
+                    <span></span>
+                </div>
+
+                <div class="login-heading">
+                    <h2>Welcome Back!</h2>
+                    <p>Login to access your account.</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            required
+                            placeholder="Enter your email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            required
+                            placeholder="Enter your password"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="role">Login As</label>
+                        <select id="role">
+                            <option value="operator">Plant Operator</option>
+                            <option value="admin">Platform Admin</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="loginButton" class="login-button">
+                        Login to Dashboard <span>→</span>
+                    </button>
+
+                    <p id="loginMessage" class="login-message"></p>
+
+                </form>
+
+                <div class="login-footer">
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </div>
+
+            </section>
+
+            <!-- RIGHT FEATURES -->
+            <aside class="login-features">
+
+                <div class="feature-item">
+                    <div class="feature-symbol">✳</div>
+                    <p>Cleaner<br>Environment</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-symbol">♻</div>
+                    <p>Smarter<br>Solutions</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-symbol">◎</div>
+                    <p>Greener<br>Tomorrow</p>
+                </div>
+
+            </aside>
+
+        </div>
+
     </main>
+
+    <script src="js/api.js"></script>
+
     <script>
-        document.getElementById('loginForm').addEventListener('submit', e => {
-            e.preventDefault();
-            const role = document.getElementById('role').value;
-            alert('Demo login successful!');
-            location.href = role === 'admin' ? 'admin.html' : 'index.html';
+        const loginForm = document.getElementById("loginForm");
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const selectedRole = document.getElementById("role").value;
+
+            const message = document.getElementById("loginMessage");
+            const button = document.getElementById("loginButton");
+
+            message.style.color = "#b93636";
+            message.textContent = "";
+
+            button.disabled = true;
+            button.textContent = "Logging in...";
+
+            try {
+
+                const result = await API.post("/api/auth/login", {
+                    email: email,
+                    password: password
+                });
+
+                const responseData = result.data || result;
+
+                const token = responseData.token;
+                const user = responseData.user;
+
+                if (!token || !user) {
+                    throw new Error("Invalid login response from server.");
+                }
+
+                if (user.role !== selectedRole) {
+                    throw new Error("Your account does not have the selected role.");
+                }
+
+                API.saveToken(token);
+
+                localStorage.setItem("eco_user", JSON.stringify(user));
+
+                message.style.color = "#247344";
+                message.textContent = "Login successful! Redirecting...";
+
+                setTimeout(() => {
+                    window.location.href =
+                        user.role === "admin" ? "admin.html" : "index.html";
+                }, 700);
+
+            } catch(error) {
+
+                message.textContent = error.message;
+                API.removeToken();
+                localStorage.removeItem("eco_user");
+
+            } finally {
+
+                button.disabled = false;
+                button.innerHTML = 'Login to Dashboard <span>→</span>';
+
+            }
+
         });
     </script>
-</body>
 
+</body>
 </html>

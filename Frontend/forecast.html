@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forecast - EcoGasPredix</title>
-    <link rel="stylesheet" href="style.css">
+    <title>EGP | Waste Forecast</title>
+    <link rel="stylesheet" href="css/forecast.css">
 </head>
 
 <body>
@@ -13,15 +14,25 @@
     <div class="dashboard">
 
         <aside class="sidebar">
-            <h2>🌱 EcoGasPredix</h2>
+
+            <div class="brand">
+                <div class="brand-icon">EGP</div>
+                <div>
+                    <h2>EcoGasPredix</h2>
+                    <span>Waste Intelligence</span>
+                </div>
+            </div>
 
             <nav>
+                <p class="nav-heading">MAIN MENU</p>
                 <a href="index.html">Dashboard</a>
                 <a href="waste.html">Waste Input</a>
                 <a href="food-prediction.html">Food Waste Prediction</a>
                 <a href="forecast.html" class="active">Forecast</a>
                 <a href="history.html">Historical Data</a>
                 <a href="reports.html">Reports</a>
+
+                <p class="nav-heading">MANAGEMENT</p>
                 <a href="settings.html">Settings</a>
                 <a href="plants.html">Plant Management</a>
                 <a href="biogas.html">Biogas Prediction</a>
@@ -30,60 +41,146 @@
                 <a href="profile.html">Profile</a>
             </nav>
 
+            <div class="sidebar-footer">
+                <span>SMART WASTE MANAGEMENT</span>
+                <p>Turning waste into energy.</p>
+            </div>
+
         </aside>
 
         <main class="main-content">
 
-            <header>
-                <h1>Biogas Forecast</h1>
-                <p>Estimate future biogas production</p>
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">ANALYTICS / WASTE FORECAST</span>
+                    <h1>Waste Forecast</h1>
+                    <p>Monitor historical waste data and AI-based future waste predictions.</p>
+                </div>
+
+                <div class="date-display">
+                    <span>OPERATOR PANEL</span>
+                    <strong id="currentDate"></strong>
+                </div>
             </header>
 
-            <section class="forecast">
-                <h2>7-Day Forecast</h2>
-                <p>Estimated waste availability and biogas production</p>
+            <section class="intro-banner">
+                <div>
+                    <span class="banner-label">7-DAY WASTE OUTLOOK</span>
+                    <h2>Plan waste management with better insights.</h2>
+                    <p>Explore predicted organic waste availability to support better resource planning and reduce avoidable waste.</p>
+                </div>
+
+                <div class="banner-symbol">↗</div>
+            </section>
+
+            <section class="forecast-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PERFORMANCE OVERVIEW</span>
+                        <h2>Forecast Summary</h2>
+                        <p>Predictions generated using historical waste records.</p>
+                    </div>
+                    <span class="period-label">NEXT 7 DAYS</span>
+                </div>
 
                 <div class="overview">
-                    <div class="card">
-                        <h3>Average Daily Waste</h3>
+
+                    <div class="metric-card">
+                        <div class="metric-top">
+                            <span>AVERAGE DAILY WASTE</span>
+                            <div class="metric-icon">♻</div>
+                        </div>
                         <h2 id="averageWaste">-- kg</h2>
+                        <p>Predicted average waste availability</p>
                     </div>
 
-                    <div class="card">
-                        <h3>Expected Daily Biogas</h3>
-                        <h2 id="averageBiogas">-- m³</h2>
+                    <div class="metric-card">
+                        <div class="metric-top">
+                            <span>FORECAST MODEL</span>
+                            <div class="metric-icon">AI</div>
+                        </div>
+                        <h2 id="forecastModel">--</h2>
+                        <p id="historicalRecords">Historical records: --</p>
                     </div>
+
                 </div>
 
                 <div class="chart-container">
-                    <canvas id="forecastChart"></canvas>
+
+                    <div class="chart-heading">
+                        <div>
+                            <span class="eyebrow">TREND ANALYSIS</span>
+                            <h2>7-Day Waste Forecast Trend</h2>
+                            <p>Visual representation of recorded and predicted waste.</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-area">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+
                 </div>
 
                 <div class="table-container">
-                    <h2>7-Day Forecast Details</h2>
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Predicted Waste (kg)</th>
-                                <th>Expected Biogas (m³)</th>
-                            </tr>
-                        </thead>
+                    <div class="table-heading">
+                        <div>
+                            <span class="eyebrow">DAILY BREAKDOWN</span>
+                            <h2>7-Day Forecast Details</h2>
+                            <p>Review predicted waste availability for each day.</p>
+                        </div>
+                    </div>
 
-                        <tbody id="forecastTable"></tbody>
-                    </table>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Predicted Waste (kg)</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="forecastTable"></tbody>
+                        </table>
+                    </div>
+
                 </div>
 
-                <button id="downloadForecast">Download Forecast Report</button>
+                <div class="download-section">
+                    <div>
+                        <h3>Need a copy of your forecast?</h3>
+                        <p>Download the AI-generated waste forecast report.</p>
+                    </div>
+
+                    <button id="downloadForecast" type="button">
+                        Download Forecast Report <span>↓</span>
+                    </button>
+                </div>
+
             </section>
+
+            <footer class="page-footer">
+                <span>EGP — EcoGasPredix</span>
+                <span>Smart Waste. Sustainable Energy.</span>
+            </footer>
+
         </main>
+
     </div>
 
+    <script>
+        document.getElementById("currentDate").textContent =
+            new Date().toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
-
 </html>

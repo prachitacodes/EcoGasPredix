@@ -4,7 +4,9 @@
 // ==========================================
 
 const STORAGE_KEY = "wasteRecords";
-const BIOGAS_RATE = 0.1; // Temporary demo estimate: 0.1 m³ per kg
+const BIOGAS_RATE = 0.1; // Existing temporary Dashboard demo calculation
+
+let backendForecastData = null;
 
 // ---------- COMMON FUNCTIONS ----------
 
@@ -18,6 +20,45 @@ function getRecords() {
 
 function saveRecords(records) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+
+// ---------- BACKEND WASTE SYNCHRONIZATION ----------
+
+async function syncWasteRecordsFromBackend() {
+
+    if (typeof API === "undefined" || !API.getToken()) {
+        updateForecast();
+        return;
+    }
+
+    try {
+        const result = await API.get("/api/waste/records");
+
+        const backendRecords = result.data || [];
+
+        if (!Array.isArray(backendRecords)) {
+            throw new Error("Invalid waste records response.");
+        }
+
+        const records = backendRecords.map(record => ({
+            id: record.id,
+            date: record.date,
+            amount: Number(record.quantity) || 0,
+            type: record.waste_type,
+            studentCount: Number(record.student_count) || 0,
+            attendance: Number(record.attendance) || 0,
+            foodCooked: Number(record.food_cooked) || 0
+        }));
+
+        saveRecords(records);
+
+        updateDashboard();
+        updateForecast();
+        updateHistory();
+
+    } catch (error) {
+        console.error("Waste synchronization failed:", error);
+    }
 }
 
 function getToday() {
@@ -72,23 +113,23 @@ function displayNumber(value) {
 const wasteForm = document.getElementById("wasteForm");
 
 if (wasteForm) {
-    wasteForm.addEventListener("submit", function (event) {
+    wasteForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        const date = document.getElementById("wasteDate")?.value;
-        const amount = Number(document.getElementById("wasteAmount")?.value);
-        const type = document.getElementById("wasteType")?.value;
+        const date = document.getElementById("wasteDate").value;
+        const amount = Number(document.getElementById("wasteAmount").value);
+        const type = document.getElementById("wasteType").value;
 
         const studentCount = Number(
-            document.getElementById("studentCount")?.value || 0
+            document.getElementById("studentCount").value || 0
         );
 
         const attendance = Number(
-            document.getElementById("attendance")?.value || 0
+            document.getElementById("attendance").value || 0
         );
 
         const foodCooked = Number(
-            document.getElementById("foodCooked")?.value || 0
+            document.getElementById("foodCooked").value || 0
         );
 
         if (!date || !amount || amount <= 0 || !type) {
@@ -110,23 +151,48 @@ if (wasteForm) {
             return;
         }
 
-        const records = getRecords();
+        if (typeof API === "undefined" || !API.getToken()) {
+            alert("Please login before saving waste records.");
+            return;
+        }
 
-        const newRecord = {
-            date,
-            amount,
-            type,
-            studentCount,
-            attendance,
-            foodCooked
-        };
+        try {
+            const result = await API.post("/api/waste/records", {
+                date: date,
+                quantity: amount,
+                waste_type: type,
+                student_count: studentCount,
+                attendance: attendance,
+                food_cooked: foodCooked
+            });
 
-        records.push(newRecord);
-        saveRecords(records);
+            const savedRecord = result.data || result;
 
-        alert("Waste record saved successfully!");
+            const records = getRecords();
 
-        wasteForm.reset();
+            records.push({
+                id: savedRecord.id,
+                date: date,
+                amount: amount,
+                type: type,
+                studentCount: studentCount,
+                attendance: attendance,
+                foodCooked: foodCooked
+            });
+
+            saveRecords(records);
+
+            updateDashboard();
+            updateForecast();
+            updateHistory();
+
+            alert("Waste record saved successfully!");
+
+            wasteForm.reset();
+
+        } catch (error) {
+            alert("Unable to save waste record: " + error.message);
+        }
     });
 }
 
@@ -168,93 +234,109 @@ function updateDashboard() {
 
 // ---------- FORECAST PAGE ----------
 
-function updateForecast() {
-    const records = getRecords();
-    const averageWaste = getAverageWaste(records);
-    const averageBiogas = averageWaste * BIOGAS_RATE;
+async function updateForecast() {
 
-    const averageWasteElement = document.getElementById("averageWaste");
-    const averageBiogasElement = document.getElementById("averageBiogas");
-
-    if (averageWasteElement) {
-        averageWasteElement.textContent =
-            displayNumber(averageWaste) + " kg";
-    }
-
-    if (averageBiogasElement) {
-        averageBiogasElement.textContent =
-            displayNumber(averageBiogas) + " m³";
-    }
-
-    // Generate the next 7 days of estimated values.
     const forecastTable = document.getElementById("forecastTable");
 
-    if (forecastTable) {
+    // Do not execute on other pages
+    if (!forecastTable) return;
+
+    if (typeof API === "undefined" || !API.getToken()) {
+        forecastTable.innerHTML =
+            '<tr><td colspan="2">Please login to view forecast.</td></tr>';
+        return;
+    }
+
+    try {
+        forecastTable.innerHTML =
+            '<tr><td colspan="2">Loading forecast...</td></tr>';
+
+        const result = await API.get("/api/forecast");
+        const forecast = result.data;
+
+        if (
+            !forecast ||
+            !Array.isArray(forecast.predictions) ||
+            forecast.predictions.length === 0
+        ) {
+            throw new Error("No forecast predictions available.");
+        }
+
+        backendForecastData = forecast;
+
+        const averageWasteElement =
+            document.getElementById("averageWaste");
+
+        const modelElement =
+            document.getElementById("forecastModel");
+
+        const recordsElement =
+            document.getElementById("historicalRecords");
+
+        if (averageWasteElement) {
+            averageWasteElement.textContent =
+                displayNumber(forecast.average_waste_kg) + " kg";
+        }
+
+        if (modelElement) {
+            modelElement.textContent = forecast.model || "--";
+        }
+
+        if (recordsElement) {
+            recordsElement.textContent =
+                "Historical records: " + forecast.historical_records;
+        }
+
+        // Display actual backend predictions
+
         forecastTable.innerHTML = "";
 
-        for (let i = 1; i <= 7; i++) {
-            const futureDate = new Date();
-            futureDate.setDate(futureDate.getDate() + i);
-
-            const year = futureDate.getFullYear();
-            const month = String(futureDate.getMonth() + 1).padStart(2, "0");
-            const day = String(futureDate.getDate()).padStart(2, "0");
-
-            const dateString = `${year}-${month}-${day}`;
-            const biogas = averageWaste * BIOGAS_RATE;
+        forecast.predictions.forEach(prediction => {
 
             const row = document.createElement("tr");
 
-            [formatDate(dateString), displayNumber(averageWaste), displayNumber(biogas)]
-                .forEach(value => {
-                    const cell = document.createElement("td");
-                    cell.textContent = value;
-                    row.appendChild(cell);
-                });
+            const dateCell = document.createElement("td");
+            dateCell.textContent = formatDate(prediction.date);
+
+            const wasteCell = document.createElement("td");
+            wasteCell.textContent =
+                displayNumber(prediction.predicted_waste_kg);
+
+            row.appendChild(dateCell);
+            row.appendChild(wasteCell);
 
             forecastTable.appendChild(row);
-        }
-    }
+        });
 
-    createForecastChart(records);
+        createForecastChart(forecast);
+
+    } catch (error) {
+        backendForecastData = null;
+
+        console.error("Forecast loading failed:", error);
+
+        forecastTable.innerHTML =
+            '<tr><td colspan="2">Unable to load forecast. Please try again.</td></tr>';
+    }
 }
 
 // ---------- FORECAST CHART ----------
 
-function createForecastChart(records) {
+function createForecastChart(forecast) {
+
     const canvas = document.getElementById("forecastChart");
 
     if (!canvas || typeof Chart === "undefined") return;
 
-    const dailyData = getDailyWaste(records);
-    const sortedDates = Object.keys(dailyData).sort();
+    const predictions = forecast.predictions;
 
-    const recentDates = sortedDates.slice(-7);
-    const averageWaste = getAverageWaste(records);
+    const labels = predictions.map(
+        item => formatDate(item.date)
+    );
 
-    const labels = [];
-    const actualValues = [];
-    const predictedValues = [];
-
-    recentDates.forEach(date => {
-        labels.push(formatDate(date));
-        actualValues.push(dailyData[date]);
-        predictedValues.push(null);
-    });
-
-    for (let i = 1; i <= 7; i++) {
-        const futureDate = new Date();
-        futureDate.setDate(futureDate.getDate() + i);
-
-        const dateLabel = futureDate.toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short"
-        });
-
-        labels.push(dateLabel);
-        actualValues.push(null);
-        predictedValues.push(averageWaste);
-    }
+    const predictedValues = predictions.map(
+        item => Number(item.predicted_waste_kg)
+    );
 
     const existingChart = Chart.getChart(canvas);
 
@@ -263,26 +345,19 @@ function createForecastChart(records) {
     }
 
     new Chart(canvas, {
+
         type: "line",
 
         data: {
-            labels,
+            labels: labels,
 
             datasets: [
                 {
-                    label: "Recorded Food Waste (kg)",
-                    data: actualValues,
-                    borderWidth: 2,
-                    tension: 0.3,
-                    spanGaps: false
-                },
-                {
-                    label: "Estimated Food Waste (kg)",
+                    label: "AI Predicted Waste (kg)",
                     data: predictedValues,
-                    borderWidth: 2,
-                    borderDash: [6, 5],
+                    borderWidth: 3,
                     tension: 0.3,
-                    spanGaps: false
+                    fill: false
                 }
             ]
         },
@@ -299,35 +374,72 @@ function createForecastChart(records) {
 
             scales: {
                 y: {
-                    beginAtZero: true
+                    beginAtZero: true,
+
+                    title: {
+                        display: true,
+                        text: "Predicted Waste (kg)"
+                    }
+                },
+
+                x: {
+                    title: {
+                        display: true,
+                        text: "Forecast Date"
+                    }
                 }
             }
         }
+
     });
 }
 
 // ---------- FORECAST CSV DOWNLOAD ----------
 
-const downloadForecastButton = document.getElementById("downloadForecast");
+const downloadForecastButton =
+    document.getElementById("downloadForecast");
 
 if (downloadForecastButton) {
-    downloadForecastButton.addEventListener("click", function () {
-        const records = getRecords();
-        const averageWaste = getAverageWaste(records);
 
-        let csv = "Date,Predicted Waste (kg),Expected Biogas (m3)\n";
+    downloadForecastButton.addEventListener("click", async function () {
 
-        for (let i = 1; i <= 7; i++) {
-            const date = new Date();
-            date.setDate(date.getDate() + i);
+        try {
 
-            const dateString = getDateString(date);
-            const biogas = averageWaste * BIOGAS_RATE;
+            // Fetch forecast if it has not loaded yet
+            if (!backendForecastData) {
+                await updateForecast();
+            }
 
-            csv += `${dateString},${displayNumber(averageWaste)},${displayNumber(biogas)}\n`;
+            if (
+                !backendForecastData ||
+                !Array.isArray(backendForecastData.predictions)
+            ) {
+                alert("Forecast is not available. Please try again.");
+                return;
+            }
+
+            let csv = "Date,Predicted Waste (kg)\n";
+
+            backendForecastData.predictions.forEach(prediction => {
+
+                csv +=
+                    `${prediction.date},${displayNumber(prediction.predicted_waste_kg)}\n`;
+
+            });
+
+            downloadCSV(
+                csv,
+                "EcoGasPredix_AI_Forecast.csv"
+            );
+
+        } catch (error) {
+
+            console.error("Forecast download failed:", error);
+
+            alert("Unable to download forecast report.");
+
         }
 
-        downloadCSV(csv, "EcoGasPredix_Forecast.csv");
     });
 }
 
@@ -431,11 +543,13 @@ const resetDataButton = document.getElementById("resetData");
 
 if (resetDataButton) {
     resetDataButton.addEventListener("click", function () {
+
         const confirmReset = confirm(
             "Are you sure you want to delete all waste records? This cannot be undone."
         );
 
         if (confirmReset) {
+
             localStorage.removeItem(STORAGE_KEY);
 
             updateHistory();
@@ -478,17 +592,22 @@ function downloadCSV(content, filename) {
 // ---------- INITIALIZE ALL PAGES ----------
 
 updateDashboard();
-updateForecast();
 updateHistory();
 
-// FOOD WASTE GENERATION PREDICTION
+syncWasteRecordsFromBackend();
+
+// ---------- FOOD WASTE GENERATION PREDICTION ----------
+
 
 const foodPredictionForm = document.getElementById("foodPredictionForm");
 
 if (foodPredictionForm) {
-    foodPredictionForm.addEventListener("submit", function (event) {
+
+    foodPredictionForm.addEventListener("submit", async function(event) {
+
         event.preventDefault();
 
+        const predictionDate = document.getElementById("predictionDate").value;
         const totalStudents = Number(document.getElementById("totalStudents").value);
         const attendance = Number(document.getElementById("attendance").value);
         const foodCooked = Number(document.getElementById("foodCooked").value);
@@ -496,49 +615,74 @@ if (foodPredictionForm) {
         const result = document.getElementById("predictedFoodWaste");
         const message = document.getElementById("predictionMessage");
 
+        const submitButton = foodPredictionForm.querySelector(
+            'button[type="submit"]'
+        );
+
         if (
+            !predictionDate ||
             totalStudents <= 0 ||
             attendance < 0 ||
             attendance > totalStudents ||
             foodCooked <= 0
         ) {
-            message.textContent = "Please enter valid values. Attendance cannot exceed total students.";
+            message.textContent =
+                "Please enter valid values. Attendance cannot exceed total students.";
             return;
         }
 
-        const records = JSON.parse(localStorage.getItem("wasteRecords")) || [];
-
-        let totalHistoricalWaste = 0;
-        let totalHistoricalAttendance = 0;
-
-        records.forEach(record => {
-            const waste = Number(record.amount);
-            const pastAttendance = Number(record.attendance);
-
-            if (waste >= 0 && pastAttendance > 0) {
-                totalHistoricalWaste += waste;
-                totalHistoricalAttendance += pastAttendance;
-            }
-        });
-
-        let predictedWaste;
-        let predictionSource;
-
-        if (totalHistoricalAttendance > 0) {
-            const averageWastePerStudent =
-                totalHistoricalWaste / totalHistoricalAttendance;
-
-            predictedWaste = averageWastePerStudent * attendance;
-            predictionSource = "Estimated using your historical waste records.";
-        } else {
-            predictedWaste = foodCooked * 0.15 * (attendance / totalStudents);
-            predictionSource = "Demo estimate: historical attendance data is not available yet.";
+        if (typeof API === "undefined" || !API.getToken()) {
+            message.textContent = "Please login to use Food Prediction.";
+            return;
         }
 
-        predictedWaste = Math.min(predictedWaste, foodCooked);
-        predictedWaste = Math.max(0, predictedWaste);
+        try {
 
-        result.textContent = predictedWaste.toFixed(2) + " kg";
-        message.textContent = predictionSource;
+            result.textContent = "Calculating...";
+            message.textContent = "Connecting to prediction service...";
+
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Predicting...";
+            }
+
+            const response = await API.post(
+                "/api/food-prediction",
+                {
+                    date: predictionDate,
+                    total_students: totalStudents,
+                    attendance: attendance,
+                    food_cooked: foodCooked
+                }
+            );
+
+            const prediction = response.data;
+
+            result.textContent =
+                prediction.predicted_food_waste.toFixed(2) + " kg";
+
+            message.textContent =
+                prediction.prediction_source +
+                " Historical days used: " +
+                prediction.historical_days_used + ".";
+
+        } catch (error) {
+
+            console.error("Food prediction failed:", error);
+
+            result.textContent = "-- kg";
+            message.textContent =
+                error.message || "Unable to predict food waste.";
+
+        } finally {
+
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = "Predict Food Waste";
+            }
+
+        }
+
     });
+
 }
