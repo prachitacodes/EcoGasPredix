@@ -28,7 +28,7 @@ body {
             rgba(10, 32, 19, 0.58) 48%,
             rgba(9, 29, 18, 0.76)
         ),
-        url("../images/login_bg.jpg");
+        url("../images/login_bg.avif");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

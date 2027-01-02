@@ -996,12 +996,15 @@ a {
     }
 }
 
+/* ==========================================
+   HOME PAGE SECTION BACKGROUNDS
+========================================== */
+
 body {
     background-color: #e8eee8;
     color: #263b2f;
 }
 
-/* Sections after Hero */
 .intro-strip,
 .about-section,
 .features-section,
